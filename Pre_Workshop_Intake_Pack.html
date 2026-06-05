@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pre-Workshop Intake Pack</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: #F8FAFC;
+    color: #111827;
+    min-height: 100vh;
+    padding: 0 0 80px;
+  }
+
+  /* Header */
+  .page-header {
+    background: #fff;
+    border-bottom: 1px solid #E2E8F0;
+    padding: 28px 40px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .page-header-top {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    margin-bottom: 20px; flex-wrap: wrap; gap: 16px;
+  }
+  .page-title { font-size: 22px; font-weight: 600; color: #111827; }
+  .page-subtitle { font-size: 13px; color: #64748B; margin-top: 3px; }
+  .badge-duo { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+  .badge {
+    font-size: 11px; font-weight: 600; padding: 3px 10px;
+    border-radius: 20px; letter-spacing: 0.3px;
+  }
+  .badge-jordan { background: #EDE9FE; color: #5B21B6; }
+  .badge-alex   { background: #DBEAFE; color: #1E40AF; }
+  .badge-stage  { background: #DCFCE7; color: #166534; }
+
+  /* Tabs */
+  .tabs { display: flex; gap: 0; overflow-x: auto; }
+  .tab {
+    padding: 10px 16px; font-size: 13px; font-weight: 500; cursor: pointer;
+    border-bottom: 2px solid transparent; color: #64748B;
+    transition: all 0.15s; user-select: none;
+    display: flex; align-items: center; gap: 7px; white-space: nowrap;
+  }
+  .tab:hover { color: #111827; }
+  .tab.active { color: #1E40AF; border-bottom-color: #1E40AF; }
+  .tab-icon { font-size: 15px; }
+
+  /* Content */
+  .content { max-width: 880px; margin: 0 auto; padding: 32px 20px 0; }
+
+  /* Philosophy banner */
+  .philosophy {
+    background: #DBEAFE;
+    border-left: 4px solid #1E40AF;
+    border-radius: 0 10px 10px 0;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+  }
+  .philosophy-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 1px;
+    color: #1E40AF; text-transform: uppercase; margin-bottom: 6px;
+  }
+  .philosophy-text { font-size: 15px; font-weight: 600; color: #111827; line-height: 1.5; }
+  .philosophy-sub { font-size: 13px; color: #475569; line-height: 1.55; margin-top: 8px; font-weight: 400; }
+
+  /* Track divider */
+  .track-divider {
+    display: flex; align-items: center; gap: 12px;
+    margin: 28px 0 14px;
+  }
+  .track-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.8px;
+    text-transform: uppercase; white-space: nowrap;
+  }
+  .track-line { flex: 1; height: 1px; }
+
+  /* Send card (top of each form) */
+  .send-card {
+    background: #fff; border: 1px solid #E2E8F0;
+    border-radius: 10px; padding: 18px 20px;
+    margin-bottom: 24px;
+  }
+  .send-card-title { font-size: 14px; font-weight: 600; color: #111827; margin-bottom: 12px; }
+  .send-card-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+  }
+  @media (max-width: 720px) { .send-card-grid { grid-template-columns: repeat(2, 1fr); } }
+  .send-card-cell { }
+  .send-card-cell-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.7px;
+    color: #94A3B8; text-transform: uppercase; margin-bottom: 5px;
+  }
+  .send-card-cell-value { font-size: 13px; color: #111827; font-weight: 500; line-height: 1.4; }
+
+  /* Email template card */
+  .email-card {
+    background: #FFFBEB; border: 1px solid #FDE68A;
+    border-radius: 10px; padding: 18px 20px;
+    margin-bottom: 28px;
+  }
+  .email-card-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 1px;
+    color: #B45309; text-transform: uppercase; margin-bottom: 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .email-card-subject {
+    font-size: 13px; font-weight: 600; color: #78350F;
+    padding-bottom: 10px; margin-bottom: 12px;
+    border-bottom: 1px solid #FDE68A;
+  }
+  .email-card-body {
+    font-size: 13px; color: #451A03; line-height: 1.6;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    white-space: pre-wrap;
+  }
+  .email-card-body em { color: #92400E; font-style: italic; }
+
+  /* Form section */
+  .form-section {
+    background: #fff; border: 1px solid #E2E8F0;
+    border-radius: 10px; padding: 22px 24px;
+    margin-bottom: 14px;
+  }
+  .form-section-header {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 6px;
+  }
+  .form-section-num {
+    width: 28px; height: 28px; min-width: 28px;
+    background: #1E40AF; color: #fff;
+    border-radius: 50%; font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .form-section-title { font-size: 16px; font-weight: 600; color: #111827; }
+  .form-section-desc {
+    font-size: 12.5px; color: #64748B; line-height: 1.55;
+    margin-left: 40px; margin-bottom: 16px;
+  }
+  .form-section-body { margin-left: 0; }
+
+  /* Form question */
+  .q {
+    padding: 14px 0;
+    border-top: 1px solid #F1F5F9;
+  }
+  .q:first-child { border-top: none; padding-top: 4px; }
+  .q-label {
+    font-size: 13.5px; font-weight: 500; color: #111827;
+    line-height: 1.5; margin-bottom: 4px;
+    display: flex; align-items: flex-start; gap: 8px;
+  }
+  .q-required { color: #DC2626; font-weight: 600; }
+  .q-why {
+    font-size: 11.5px; color: #94A3B8; line-height: 1.5;
+    margin-bottom: 8px; font-style: italic;
+  }
+
+  /* Field types */
+  .field-text {
+    border: 1px solid #E2E8F0; border-radius: 6px;
+    padding: 9px 12px; background: #F8FAFC;
+    font-size: 12.5px; color: #94A3B8;
+    margin-top: 4px;
+  }
+  .field-text.tall { padding: 30px 12px; }
+  .field-text.taller { padding: 60px 12px; }
+  .field-options {
+    display: flex; flex-direction: column; gap: 6px;
+    margin-top: 6px;
+  }
+  .field-option {
+    font-size: 12.5px; color: #334155;
+    padding: 7px 10px; border: 1px solid #E2E8F0;
+    border-radius: 6px; background: #fff;
+    display: flex; align-items: center; gap: 9px;
+  }
+  .field-radio, .field-check {
+    width: 14px; height: 14px; min-width: 14px;
+    border: 1.5px solid #CBD5E1;
+    flex-shrink: 0;
+  }
+  .field-radio { border-radius: 50%; }
+  .field-check { border-radius: 3px; }
+  .field-scale {
+    display: flex; gap: 6px; flex-wrap: wrap;
+    margin-top: 6px;
+  }
+  .field-scale-cell {
+    width: 32px; height: 32px;
+    border: 1px solid #E2E8F0; border-radius: 6px;
+    background: #fff; font-size: 12px; color: #64748B;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 500;
+  }
+  .field-scale-labels {
+    display: flex; justify-content: space-between;
+    font-size: 10.5px; color: #94A3B8;
+    margin-top: 4px; font-weight: 500;
+  }
+  .field-dropdown {
+    border: 1px solid #E2E8F0; border-radius: 6px;
+    padding: 9px 12px; background: #fff;
+    font-size: 12.5px; color: #94A3B8;
+    margin-top: 4px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .field-dropdown::after { content: "▾"; color: #94A3B8; }
+  .field-upload {
+    border: 1.5px dashed #CBD5E1; border-radius: 6px;
+    padding: 18px 12px; background: #F8FAFC;
+    font-size: 12.5px; color: #94A3B8;
+    margin-top: 4px; text-align: center;
+  }
+
+  /* Internal notes */
+  .notes-card {
+    background: #F0FDF4; border: 1px solid #BBF7D0;
+    border-radius: 10px; padding: 18px 20px;
+    margin: 24px 0 8px;
+  }
+  .notes-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 1px;
+    color: #166534; text-transform: uppercase; margin-bottom: 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .notes-body { font-size: 13px; color: #14532D; line-height: 1.6; }
+  .notes-body ul { margin-left: 20px; margin-top: 8px; }
+  .notes-body li { padding: 3px 0; }
+  .notes-body strong { font-weight: 600; }
+
+  /* Overview tab specific */
+  .timeline {
+    display: flex; flex-direction: column; gap: 8px;
+    margin: 24px 0 12px;
+  }
+  .timeline-row {
+    background: #fff; border: 1px solid #E2E8F0;
+    border-radius: 10px; padding: 14px 18px;
+    display: flex; align-items: center; gap: 14px;
+    transition: transform 0.15s;
+  }
+  .timeline-row:hover { transform: translateX(4px); }
+  .timeline-when {
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.6px;
+    text-transform: uppercase; min-width: 90px;
+    padding: 4px 10px; border-radius: 20px; text-align: center;
+  }
+  .timeline-when-1 { background: #EDE9FE; color: #5B21B6; }
+  .timeline-when-2 { background: #DBEAFE; color: #1E40AF; }
+  .timeline-when-3 { background: #CCFBF1; color: #0F766E; }
+  .timeline-when-4 { background: #FFEDD5; color: #C2410C; }
+  .timeline-when-5 { background: #FCE7F3; color: #BE185D; }
+  .timeline-body { flex: 1; }
+  .timeline-asset { font-size: 14px; font-weight: 600; color: #111827; }
+  .timeline-desc { font-size: 12px; color: #64748B; margin-top: 3px; line-height: 1.5; }
+  .timeline-status {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.5px;
+    padding: 3px 10px; border-radius: 20px;
+    white-space: nowrap;
+  }
+  .ts-ready { background: #DCFCE7; color: #166534; }
+  .ts-soon  { background: #F3F4F6; color: #4B5563; }
+
+  @media (max-width: 600px) {
+    .timeline-row { flex-wrap: wrap; }
+  }
+
+  /* Overview stats */
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+    margin: 20px 0 8px;
+  }
+  @media (max-width: 720px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+  .stat {
+    background: #fff; border: 1px solid #E2E8F0;
+    border-radius: 10px; padding: 14px 16px; text-align: center;
+  }
+  .stat-num { font-size: 22px; font-weight: 700; color: #1E40AF; }
+  .stat-label { font-size: 11px; color: #64748B; font-weight: 600; margin-top: 4px; }
+
+  /* Action bar */
+  .action-bar {
+    display: flex; gap: 10px; flex-wrap: wrap;
+    margin: 24px 0 8px;
+  }
+  .btn {
+    padding: 8px 14px; font-size: 12.5px; font-weight: 500;
+    border-radius: 6px; cursor: pointer; border: 1px solid #E2E8F0;
+    background: #fff; color: #334155; transition: all 0.15s;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn:hover { background: #F8FAFC; border-color: #CBD5E1; }
+  .btn-primary { background: #1E40AF; color: #fff; border-color: #1E40AF; }
+  .btn-primary:hover { background: #1E3A8A; }
+
+  /* Print rules */
+  @media print {
+    .page-header, .action-bar, .tabs { display: none; }
+    body { background: #fff; }
+    .form-section, .send-card, .email-card, .notes-card { break-inside: avoid; }
+  }
+
+  /* Mobile */
+  @media (max-width: 600px) {
+    .page-header { padding: 16px 16px 0; }
+    .page-title { font-size: 17px; }
+    .page-subtitle { font-size: 12px; }
+    .tab { padding: 10px 10px; font-size: 12px; gap: 5px; }
+    .content { padding: 20px 12px 0; }
+    .philosophy { padding: 14px 14px; }
+    .philosophy-text { font-size: 13px; }
+    .philosophy-sub { font-size: 12px; }
+    .form-section { padding: 16px 14px; }
+    .form-section-title { font-size: 14px; }
+    .form-section-desc { font-size: 12px; margin-left: 0; }
+    .q-label { font-size: 12.5px; }
+    .q-why { font-size: 11px; }
+    .field-text, .field-option, .field-dropdown { font-size: 12px; }
+    .send-card-grid { grid-template-columns: 1fr 1fr; }
+    .email-card-body { font-size: 12.5px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="page-header-top">
+    <div>
+      <div class="page-title">Pre-Workshop Intake Pack</div>
+      <div class="page-subtitle">Forms and questionnaires to send once a workshop is confirmed · 2026</div>
+      <div class="badge-duo">
+        <span class="badge badge-jordan">Jordan</span>
+        <span class="badge badge-alex">Trips</span>
+        <span class="badge badge-stage">Round 1 · Intake Forms</span>
+      </div>
+    </div>
+  </div>
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('overview')" id="tab-overview">
+      <span class="tab-icon">🧭</span> Overview & Timeline
+    </div>
+    <div class="tab" onclick="switchTab('client')" id="tab-client">
+      <span class="tab-icon">🏢</span> Client Discovery
+    </div>
+    <div class="tab" onclick="switchTab('staff')" id="tab-staff">
+      <span class="tab-icon">👥</span> Staff Readiness Survey
+    </div>
+    <div class="tab" onclick="switchTab('byop')" id="tab-byop">
+      <span class="tab-icon">💡</span> Bring Your Own Problem
+    </div>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- TAB: OVERVIEW & TIMELINE                        -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div id="panel-overview">
+
+    <div class="philosophy">
+      <div class="philosophy-label">Why this pack exists</div>
+      <div class="philosophy-text">The work you do before a workshop determines how much value lands in the room. Three short intake forms give you everything you need to walk in already knowing the company better than half their staff.</div>
+      <div class="philosophy-sub">Each form below has a clear audience, a clear send window, and a clear use. The internal-notes sections show you what to do with the data once it comes back. The cover-email templates are written in your professional but warm voice and are ready to send.</div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat">
+        <div class="stat-num">3</div>
+        <div class="stat-label">intake forms</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">~15</div>
+        <div class="stat-label">minutes total per attendee</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">2-3</div>
+        <div class="stat-label">weeks before workshop</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">1</div>
+        <div class="stat-label">internal workshop brief out</div>
+      </div>
+    </div>
+
+    <div class="track-divider">
+      <span class="track-label" style="color:#1E40AF;">The pre-workshop journey</span>
+      <div class="track-line" style="background:#DBEAFE;"></div>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-row">
+        <div class="timeline-when timeline-when-1">T - 21 days</div>
+        <div class="timeline-body">
+          <div class="timeline-asset">Booking confirmed · Welcome email sent</div>
+          <div class="timeline-desc">Confirms the date, names a primary contact, and tells them what to expect in the next two weeks. (Coming in round 2 of this pack.)</div>
+        </div>
+        <div class="timeline-status ts-soon">Round 2</div>
+      </div>
+      <div class="timeline-row">
+        <div class="timeline-when timeline-when-2">T - 18 days</div>
+        <div class="timeline-body">
+          <div class="timeline-asset">Client Discovery Questionnaire</div>
+          <div class="timeline-desc">Sent to the booking contact (usually owner, HR, or ops lead). Covers company context, attendees, current AI usage, goals, sensitive considerations. 10-15 min to complete.</div>
+        </div>
+        <div class="timeline-status ts-ready">Ready</div>
+      </div>
+      <div class="timeline-row">
+        <div class="timeline-when timeline-when-3">T - 14 days</div>
+        <div class="timeline-body">
+          <div class="timeline-asset">Staff AI Readiness Survey</div>
+          <div class="timeline-desc">Sent to every confirmed attendee. Measures AI comfort, surfaces hopes and fears, captures the workflows that matter most. 5-7 min to complete.</div>
+        </div>
+        <div class="timeline-status ts-ready">Ready</div>
+      </div>
+      <div class="timeline-row">
+        <div class="timeline-when timeline-when-3">T - 14 days</div>
+        <div class="timeline-body">
+          <div class="timeline-asset">Bring Your Own Problem Form</div>
+          <div class="timeline-desc">Sent alongside the readiness survey. Each attendee describes one workflow they want help with. Used live in Module 05 and Module 08. 3-5 min to complete.</div>
+        </div>
+        <div class="timeline-status ts-ready">Ready</div>
+      </div>
+      <div class="timeline-row">
+        <div class="timeline-when timeline-when-4">T - 7 days</div>
+        <div class="timeline-body">
+          <div class="timeline-asset">Leadership Kickoff Call &middot; Cowork Install Checklist</div>
+          <div class="timeline-desc">60 min with the leadership team to agree outcomes. Install checklist sent to all attendees so the room is set up before day one. (Coming in round 2.)</div>
+        </div>
+        <div class="timeline-status ts-soon">Round 2</div>
+      </div>
+      <div class="timeline-row">
+        <div class="timeline-when timeline-when-5">T - 2 days</div>
+        <div class="timeline-body">
+          <div class="timeline-asset">48-hour reminder · Internal workshop brief finalised</div>
+          <div class="timeline-desc">Reminder email to attendees with logistics. You and Jordan finalise the internal brief synthesising all intake data. (Coming in round 2.)</div>
+        </div>
+        <div class="timeline-status ts-soon">Round 2</div>
+      </div>
+    </div>
+
+    <div class="track-divider" style="margin-top:32px;">
+      <span class="track-label" style="color:#166534;">How to use these forms</span>
+      <div class="track-line" style="background:#BBF7D0;"></div>
+    </div>
+
+    <div class="notes-card">
+      <div class="notes-label">📋 Practical usage</div>
+      <div class="notes-body">
+        <strong>To deploy each form:</strong>
+        <ul>
+          <li><strong>Easiest path.</strong> Copy each form into a Typeform or Google Form. Send the link.</li>
+          <li><strong>Alternative path.</strong> Print this HTML to PDF (Ctrl+P or Cmd+P) and email the PDF as an attachment for the client to fill in.</li>
+          <li><strong>For one-on-one calls.</strong> Walk through the questions verbally during a discovery call and capture answers in your CRM or notes app.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="notes-card" style="background:#FEF3C7;border-color:#FDE68A;">
+      <div class="notes-label" style="color:#92400E;">⚡ What to do with the data once it comes back</div>
+      <div class="notes-body" style="color:#78350F;">
+        Synthesise all three forms into one short internal workshop brief (1-2 pages) covering: <strong>(a)</strong> company snapshot, <strong>(b)</strong> attendee list with their AI comfort scores and key concerns, <strong>(c)</strong> top 5 workflows submitted across the BYO Problem form, <strong>(d)</strong> Module 05 and Module 08 plan, <strong>(e)</strong> people to watch as potential internal champions, <strong>(f)</strong> sensitive topics or tools to avoid. This brief becomes the single source of truth for you and Jordan to prep against.
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- TAB: CLIENT DISCOVERY QUESTIONNAIRE             -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div id="panel-client" style="display:none;">
+
+    <div class="philosophy">
+      <div class="philosophy-label">Client Discovery Questionnaire</div>
+      <div class="philosophy-text">One form, one person. Sent to the primary booking contact. Captures everything you need to know about the company, the attendees, the goals, and the constraints.</div>
+      <div class="philosophy-sub">This is the single most important pre-workshop asset. A well-completed discovery questionnaire makes Module 05 (real-world use cases) and the executive concurrent session feel tailored from minute one. Plan to spend 30-45 minutes reviewing answers with Jordan once they come back.</div>
+    </div>
+
+    <!-- Send card -->
+    <div class="send-card">
+      <div class="send-card-title">Send details</div>
+      <div class="send-card-grid">
+        <div class="send-card-cell">
+          <div class="send-card-cell-label">Audience</div>
+          <div class="send-card-cell-value">Primary booking contact (owner, HR lead, or ops manager)</div>
+        </div>
+        <div class="send-card-cell">
+          <div class="send-card-cell-label">Send window</div>
+          <div class="send-card-cell-value">T-18 days · 3 weeks before workshop</div>
+        </div>
+        <div class="send-card-cell">
+          <div class="send-card-cell-label">Time to complete</div>
+          <div class="send-card-cell-value">10-15 minutes</div>
+        </div>
+        <div class="send-card-cell">
+          <div class="send-card-cell-label">Channel</div>
+          <div class="send-card-cell-value">Typeform or Google Form link in email</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Email template -->
+    <div class="email-card">
+      <div class="email-card-label">✉ Cover email template</div>
+      <div class="email-card-subject">Subject: A few questions before your AI workshop · 10-15 min</div>
+      <div class="email-card-body">Hi <em>{First Name}</em>,
+
+Thanks again for booking your team in for the AI Essentials workshop on <em>{Workshop Date}</em>. We're looking forward to it.
+
+Before the day, we have a short questionnaire we'd love you to complete. It captures the context we need to make sure the workshop is built around <em>{Company Name}</em> rather than delivered off the shelf. Most people knock it over in 10-15 minutes.
+
+The link is below. If anything is unclear or doesn't apply to you, feel free to skip it or jot a note in the comments. Your answers shape what we cover on the day, who we focus on, and which industry examples we lead with.
+
+<em>{Questionnaire Link}</em>
+
+We'll send the staff and "bring your own problem" surveys directly to your team in the next few days. If you'd like to review those before they go out, just reply and we'll send a preview.
+
+Talk soon,
+Jordan and Trips</div>
+    </div>
+
+    <!-- FORM CONTENT: 9 sections -->
+    <div id="client-form-content"></div>
+
+    <!-- Internal notes -->
+    <div class="notes-card">
+      <div class="notes-label">🧭 What to do with these answers</div>
+      <div class="notes-body">
+        <ul>
+          <li><strong>Section 1-2 (Company & logistics).</strong> Drop into your CRM. Use the company info to tailor the opening 10 minutes of the workshop.</li>
+          <li><strong>Section 3 (Attendees).</strong> Cross-reference with the Staff Readiness Survey results. Map any leadership names so the executive concurrent track is correctly scoped.</li>
+          <li><strong>Section 4 (Current AI usage).</strong> Adjusts how strong you go on Module 01. If they're already using ChatGPT heavily, lean into the "why Claude" framing earlier.</li>
+          <li><strong>Section 5 (Goals).</strong> Read this twice. The success criteria here are what you reference at the 30-day, 90-day, and renewal touchpoints.</li>
+          <li><strong>Section 6 (Sensitive considerations).</strong> Flag any compliance constraints in your internal workshop brief. If health, legal, or financial data is involved, ramp Module 07 (privacy) earlier in the day.</li>
+          <li><strong>Section 7 (Champions and resistors).</strong> Memorise the names. The day-of office hours and capstone challenge are designed around these two groups.</li>
+          <li><strong>Section 8 (Custom skills appetite).</strong> Pre-position the 90-day audit and on-demand skill creation retainer in the follow-up email if they show appetite.</li>
+          <li><strong>Section 9 (AI policy).</strong> If they say "yes, draft one for us," this is an A$500-1,500 add-on you can quote within 48 hours.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- TAB: STAFF AI READINESS SURVEY                  -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div id="panel-staff" style="display:none;">
+
+    <div class="philosophy" style="background:#CCFBF1;border-left-color:#0F766E;">
+      <div class="philosophy-label" style="color:#0F766E;">Staff AI Readiness Survey</div>
+      <div class="philosophy-text">One survey per attendee. Captures their current AI fluency, the workflows that eat their week, and what they're hoping (or worried) the workshop will be.</div>
+      <div class="philosophy-sub">This is the form that lets you walk into a room and address Sarah from finance by what she actually does all day, rather than what her job title suggests. Anonymity is optional but we encourage attaching names so we can personalise the day.</div>
+    </div>
+
+    <!-- Send card -->
+    <div class="send-card" style="border-top:3px solid #0F766E;">
+      <div class="send-card-title">Send details</div>
+      <div class="send-card-grid">
+        <div class="send-card-cell">
+          <div class="send-card-cell-label">Audience</div>
+          <div class="send-card-cell-value">Every confirmed attendee individually</div>
+        </div>
+        <div class="send-card-cell">
+          <div class="send-card-cell-label">Send window</div>
+          <div class="send-card-cell-value">T-14 days · 2 weeks before workshop</div>
+        </div>
+        <div class="send-card-cell">
+          <div class="send-card-cell-label">Time to complete</div>
+          <div class="send-card-cell-value">5-7 minutes</div>
+        </div>
+        <div class="send-card-cell">
+          <div class="send-card-cell-label">Channel</div>
+          <div class="send-card-cell-value">Typeform link via individual email or company-wide</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Email template -->
+    <div class="email-card">
+      <div class="email-card-label">✉ Cover email template</div>
+      <div class="email-card-subject">Subject: A quick 5-min survey before your AI workshop</div>
+      <div class="email-card-body">Hi <em>{First Name}</em>,
+
+You're confirmed for the AI Essentials workshop with <em>{Company Name}</em> on <em>{Workshop Date}</em>. We'd like to make sure the day is genuinely useful for you, not just a generic intro to AI.
+
+To do that, we have a short survey (5-7 minutes) that captures where you're at with AI today, what your week actually looks like, and what you'd like to walk out of the workshop knowing how to do.
+
+There are no wrong answers. If you've never touched AI, that's the most useful thing to tell us. If you're already using ChatGPT every day, that's just as useful. The point is to tailor the day around you.
+
+<em>{Survey Link}</em>
+
+Your responses go to Jordan and Trips only, not to your manager. If you'd rather chat through your answers verbally instead, just reply to this email.
+
+See you on the day,
+Jordan and Trips</div>
+    </div>
+
+    <!-- FORM CONTENT -->
+    <div id="staff-form-content"></div>
+
+    <!-- Internal notes -->
+    <div class="notes-card">
+      <div class="notes-label">🧭 What to do with these answers</div>
+      <div class="notes-body">
+        <ul>
+          <li><strong>AI comfort scores.</strong> Plot the spread. If the room ranges 2-9, you need a true "all staff" opening; if it ranges 6-9, you can compress Module 01 and spend more time on Module 08.</li>
+          <li><strong>Tool usage.</strong> If most have used ChatGPT, lead the "why Claude" framing with the specific differences they'll feel (Cowork, skills, privacy).</li>
+          <li><strong>Time-consuming tasks.</strong> Cluster these. The top 3-5 across the cohort become your demo material in Module 05.</li>
+          <li><strong>Hopes and concerns.</strong> Read every response. Address the most common concern openly in the first 20 minutes (job replacement fears, privacy, complexity, looking dumb).</li>
+          <li><strong>"What would make this a waste of time."</strong> This is the question that quietly tells you what to avoid. Take it seriously.</li>
+          <li><strong>Admin rights and OS.</strong> If anyone lacks admin rights, alert their IT team early so Cowork can be installed before the day.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- TAB: BYO PROBLEM FORM                           -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div id="panel-byop" style="display:none;">
+
+    <div class="philosophy" style="background:#FCE7F3;border-left-color:#BE185D;">
+      <div class="philosophy-label" style="color:#BE185D;">Bring Your Own Problem</div>
+      <div class="philosophy-text">One workflow per attendee. The form that turns Module 05 (use cases) and Module 08 (custom skills) from a generic demo into "we built a skill for Sarah's quote-following process and she's already using it."</div>
+      <div class="philosophy-sub">Keep this form gentle. Some attendees will struggle to think of a workflow and that's information too. Encourage messy, half-formed answers over polished ones.</div>
+    </div>
+
+    <!-- Send card -->
+    <div class="send-card" style="border-top:3px solid #BE185D;">
+      <div class="send-card-title">Send details</div>
+      <div class="send-card-grid">
+        <div class="send-card-cell">
+          <div class="send-card-cell-label">Audience</div>
+          <div class="send-card-cell-value">Every confirmed attendee individually</div>
+        </div>
+        <div class="send-card-cell">
+          <div class="send-card-cell-label">Send window</div>
+          <div class="send-card-cell-value">T-14 days · alongside Staff Survey</div>
+        </div>
+        <div class="send-card-cell">
+          <div class="send-card-cell-label">Time to complete</div>
+          <div class="send-card-cell-value">3-5 minutes</div>
+        </div>
+        <div class="send-card-cell">
+          <div class="send-card-cell-label">Channel</div>
+          <div class="send-card-cell-value">Typeform link, paired with the Staff Survey</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Email template -->
+    <div class="email-card">
+      <div class="email-card-label">✉ Cover email template</div>
+      <div class="email-card-subject">Subject: One thing you'd love AI to handle for you</div>
+      <div class="email-card-body">Hi <em>{First Name}</em>,
+
+Quick one. As part of your AI Essentials workshop on <em>{Workshop Date}</em>, we'd love you to tell us about one task in your week that you'd happily hand over to a smart assistant.
+
+It doesn't need to be impressive or technical. The best answers are usually the small repetitive things: replying to the same kind of email over and over, summarising weekly notes, formatting reports, drafting quotes, chasing invoices. The boring stuff.
+
+You can submit a half-formed thought. We'll turn it into a working AI skill during the workshop and you'll walk out with it ready to use Monday morning.
+
+<em>{Form Link}</em>
+
+If you're not sure what to submit, just reply and we'll chat through it.
+
+Thanks,
+Jordan and Trips</div>
+    </div>
+
+    <!-- FORM CONTENT -->
+    <div id="byop-form-content"></div>
+
+    <!-- Internal notes -->
+    <div class="notes-card">
+      <div class="notes-label">🧭 What to do with these answers</div>
+      <div class="notes-body">
+        <ul>
+          <li><strong>Cluster the tasks.</strong> Group submissions by type (drafting, summarising, formatting, follow-up, analysis). The largest cluster becomes your live demo in Module 05.</li>
+          <li><strong>Pick 1-2 hero examples for Module 08.</strong> Choose tasks with clear inputs, clear outputs, and reasonable scope. Build the skill live in the room with the submitter present.</li>
+          <li><strong>Personalisation gold.</strong> Mention attendees by name when their submitted task is used as an example. "Ben from accounts submitted a great one..." earns more trust than any demo.</li>
+          <li><strong>Banked content.</strong> Tasks you don't use during the workshop become great candidates for the 90-day audit and on-demand skill creation retainer.</li>
+          <li><strong>Permission flag.</strong> Check the demo permission answer. If they said "no, just for facilitator reference," do not name them during the workshop.</li>
+          <li><strong>The "I'd never automate this" answer.</strong> Often more interesting than the automation submission. Surfaces what people value about their craft, which informs your aftercare messaging.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+// Helpers to build form questions
+function q(label, options) {
+  const opts = options || {};
+  const required = opts.required ? `<span class="q-required">*</span>` : "";
+  const why = opts.why ? `<div class="q-why">${opts.why}</div>` : "";
+  let field = "";
+  switch (opts.type) {
+    case "short":
+      field = `<div class="field-text">Short text answer</div>`;
+      break;
+    case "long":
+      field = `<div class="field-text tall">Long-form text answer</div>`;
+      break;
+    case "longer":
+      field = `<div class="field-text taller">Long-form text answer</div>`;
+      break;
+    case "radio":
+      field = `<div class="field-options">${opts.options.map(o => `<div class="field-option"><div class="field-radio"></div>${o}</div>`).join("")}</div>`;
+      break;
+    case "check":
+      field = `<div class="field-options">${opts.options.map(o => `<div class="field-option"><div class="field-check"></div>${o}</div>`).join("")}</div>`;
+      break;
+    case "scale":
+      const min = opts.min || 1, max = opts.max || 10;
+      const cells = [];
+      for (let i = min; i <= max; i++) cells.push(`<div class="field-scale-cell">${i}</div>`);
+      field = `<div class="field-scale">${cells.join("")}</div>
+        <div class="field-scale-labels"><span>${opts.lowLabel || "Not at all"}</span><span>${opts.highLabel || "Very"}</span></div>`;
+      break;
+    case "dropdown":
+      field = `<div class="field-dropdown">Choose one</div>`;
+      break;
+    case "upload":
+      field = `<div class="field-upload">📎 Optional file upload</div>`;
+      break;
+    case "email":
+      field = `<div class="field-text">name@company.com</div>`;
+      break;
+    case "number":
+      field = `<div class="field-text">Number</div>`;
+      break;
+    default:
+      field = `<div class="field-text">Short text answer</div>`;
+  }
+  return `<div class="q">
+    <div class="q-label">${label}${required ? " " + required : ""}</div>
+    ${why}
+    ${field}
+  </div>`;
+}
+
+function section(num, title, desc, color, questions) {
+  return `<div class="form-section">
+    <div class="form-section-header">
+      <div class="form-section-num" style="background:${color||'#1E40AF'};">${num}</div>
+      <div class="form-section-title">${title}</div>
+    </div>
+    <div class="form-section-desc">${desc}</div>
+    <div class="form-section-body">${questions.join("")}</div>
+  </div>`;
+}
+
+// ───────────── CLIENT DISCOVERY QUESTIONNAIRE ─────────────
+const clientFormHtml = [
+  section(1, "About your company", "The basics. Used in your CRM and in the workshop opening so we reference the right context.", "#1E40AF", [
+    q("Company name", { type:"short", required:true }),
+    q("Industry or sector", { type:"short", required:true, why:"Used to lead with the right examples and case studies." }),
+    q("How long has the company been operating?", { type:"dropdown" }),
+    q("Total number of employees across the organisation", { type:"number" }),
+    q("Do you operate from multiple locations or sites?", { type:"radio", options:["Single location", "2-3 locations", "4+ locations", "Fully remote / distributed"] }),
+    q("Primary services or products (one or two sentences)", { type:"long" }),
+    q("Website URL", { type:"short" }),
+  ]),
+
+  section(2, "Workshop logistics", "What we need to know to show up prepared and confident on the day.", "#1E40AF", [
+    q("Confirmed workshop date", { type:"short", required:true }),
+    q("Workshop format booked", { type:"radio", required:true, options:["Half-day", "Two-thirds day", "Full day"] }),
+    q("Venue", { type:"radio", options:["Your office", "Our space", "External venue we're booking together"] }),
+    q("Venue address", { type:"long", why:"Including any parking, access, or security instructions we should know about." }),
+    q("Number of confirmed attendees", { type:"number", required:true }),
+    q("Room setup preference", { type:"radio", options:["Theatre-style rows", "Boardroom or U-shape", "Cabaret tables of 4-6", "Standing or flexible"] }),
+    q("AV available in the room", { type:"check", options:["Projector or large screen", "Whiteboard or flipchart", "Reliable wifi for all attendees", "Power at every seat", "Microphone or PA system"] }),
+    q("Catering and dietary requirements", { type:"long", why:"Lunch (if full-day), morning tea, dietary requirements. Often the most overlooked logistics piece." }),
+    q("Day-of contact person (name and mobile)", { type:"short", required:true, why:"Who we call if traffic delays us or the projector doesn't work." }),
+  ]),
+
+  section(3, "Who's attending", "The attendee list and any context we should know about specific people.", "#1E40AF", [
+    q("Please list each attendee (name, role, department)", { type:"longer", required:true, why:"One per line is fine. Indicate any team leads or senior staff so we can scope the executive concurrent session if you have one booked." }),
+    q("Will any attendees join remotely?", { type:"radio", options:["No, everyone in person", "Yes, 1-2 remote", "Yes, several remote", "Hybrid throughout"] }),
+    q("Any accessibility, language, or accommodation needs we should know about?", { type:"long", why:"Includes neurodivergence, hearing or vision support, reduced mobility, English as a second language. We'll plan around whatever you tell us." }),
+    q("Will the company owner or senior leadership be present?", { type:"radio", options:["Yes, all day", "Yes, for part of the day", "No, just staff", "Concurrent executive session"] }),
+  ]),
+
+  section(4, "Current AI usage", "Where you are today. Calibrates how deep we go on the fundamentals.", "#1E40AF", [
+    q("Which AI tools (if any) does the team currently use?", { type:"check", options:["ChatGPT", "Claude", "Microsoft Copilot", "Google Gemini", "MidJourney or image tools", "Custom-built AI tools", "Industry-specific AI tools", "None that we know of"] }),
+    q("Who introduced AI to the company (and roughly when)?", { type:"long" }),
+    q("How widespread is adoption today?", { type:"radio", options:["A few enthusiasts experimenting", "About a third of staff use something regularly", "Most staff use something regularly", "Used inconsistently across teams", "Almost no one uses AI yet"] }),
+    q("Has the company had any AI training before?", { type:"radio", options:["No, this is the first", "Yes, one previous session", "Yes, multiple sessions", "Some staff have trained themselves"] }),
+    q("If yes, what worked and what didn't?", { type:"long" }),
+  ]),
+
+  section(5, "Goals and success", "The most important section. What does this workshop need to do for you?", "#1E40AF", [
+    q("Why did you book this workshop?", { type:"long", required:true, why:"What triggered the decision, and what conversation inside the company led to it being approved." }),
+    q("What does success look like 30 days after the workshop?", { type:"long", required:true }),
+    q("What does success look like 6 months after the workshop?", { type:"long" }),
+    q("Are there specific KPIs or metrics you want to move?", { type:"long", why:"Time saved, hours-per-week reclaimed, errors reduced, faster turnaround, anything measurable." }),
+    q("What problem is AI solving for you that nothing else has?", { type:"long" }),
+  ]),
+
+  section(6, "Sensitive considerations", "Compliance, privacy, and topics to handle carefully.", "#1E40AF", [
+    q("Do you handle any of the following data?", { type:"check", options:["Personal identifying information (PII)", "Financial or banking data", "Health or medical records", "Legal case files", "Children's data", "Confidential commercial agreements", "None of the above"] }),
+    q("Are there industry regulations we should know about?", { type:"long", why:"APRA, AHPRA, OAIC, ASIC, Legal Profession Act, child safety standards, etc. We adjust Module 07 accordingly." }),
+    q("Do you have an existing data or privacy policy we should align our messaging with?", { type:"radio", options:["Yes, will share with you", "Yes, but it's outdated", "Not really", "No policy in place"] }),
+    q("Are there AI tools or features you do NOT want us to demo on the day?", { type:"long" }),
+    q("Are there sensitive topics or people we should handle delicately?", { type:"long", why:"Recent layoffs, organisational change, an unpopular tool rollout, a senior leader's preferences. Anything that would otherwise blindside us." }),
+  ]),
+
+  section(7, "Champions and resistors", "The people. This single section tells us how to read the room.", "#1E40AF", [
+    q("Who in the team is most excited about AI?", { type:"long", why:"We'll want to spotlight them and identify potential internal champions for follow-up." }),
+    q("Who is most skeptical or resistant?", { type:"long", why:"We'd rather know before we walk in. Often these are the people who become the strongest converts." }),
+    q("Has anyone tried AI and had a bad experience?", { type:"long" }),
+    q("Is there a particular department that's struggling with adoption?", { type:"long" }),
+  ]),
+
+  section(8, "Custom skills and aftercare appetite", "Helps us pre-position the right follow-up offers.", "#1E40AF", [
+    q("What 3 workflows in your business would benefit most from AI help?", { type:"longer", why:"Even rough answers help. We'll cross-reference with the attendee Bring-Your-Own-Problem submissions." }),
+    q("Are you open to commissioning custom skills written around your specific workflows?", { type:"radio", options:["Yes, definitely interested", "Possibly, depends on price", "Maybe later, not yet", "Not really our priority"] }),
+    q("What's your appetite for ongoing AI support after the workshop?", { type:"check", options:["A 90-day workflow audit", "Monthly retainer for new skills", "Internal Champion mentorship program", "Quarterly business review", "Annual refresher workshop", "Just the one-off workshop is fine"] }),
+  ]),
+
+  section(9, "AI policy", "Most companies need one within 60 days of any AI training. Worth flagging now.", "#1E40AF", [
+    q("Do you have an AI use policy in place?", { type:"radio", options:["Yes, current and well-distributed", "Yes, but it's outdated", "Drafted but not finalised", "No, we don't have one"] }),
+    q("Would you like us to draft a starter AI use policy for the company?", { type:"radio", options:["Yes, please quote", "Maybe later", "No, we'll handle it internally"] }),
+    q("Anything else you'd like us to know before the workshop?", { type:"long" }),
+  ]),
+].join("");
+
+// ───────────── STAFF AI READINESS SURVEY ─────────────
+const staffFormHtml = [
+  section(1, "About you", "Just a few quick details so we can personalise the workshop around you.", "#0F766E", [
+    q("Your name", { type:"short", why:"Optional. Attaching a name means we can address you specifically during the workshop. Anonymous answers are fine too." }),
+    q("Your role", { type:"short", required:true }),
+    q("Your department or team", { type:"short", required:true }),
+    q("How long have you been with the company?", { type:"radio", options:["Less than 6 months", "6 months to 2 years", "2-5 years", "5-10 years", "10+ years"] }),
+    q("Are you a manager or team lead?", { type:"radio", options:["Yes, I manage a team", "No, I'm an individual contributor", "I lead projects but don't formally manage people"] }),
+  ]),
+
+  section(2, "Your current relationship with AI", "Where you're starting from. There are no wrong answers.", "#0F766E", [
+    q("On a scale of 1-10, how comfortable are you using AI tools today?", { type:"scale", min:1, max:10, lowLabel:"1 · Never touched it", highLabel:"10 · Use daily" }),
+    q("Which AI tools have you actually used in the last 3 months?", { type:"check", options:["ChatGPT", "Claude", "Microsoft Copilot (in Word, Outlook, Teams)", "Google Gemini", "MidJourney or image tools", "Voice transcription tools (Otter, Fireflies, etc.)", "Industry-specific AI tools", "None of the above"] }),
+    q("How often do you use AI in your work today?", { type:"radio", options:["Daily", "A few times a week", "A few times a month", "Rarely", "Never"] }),
+    q("What's the best thing you've ever used AI for?", { type:"long", why:"Concrete examples help us know what's already working in your context. If you've never used it, just write 'haven't yet'." }),
+    q("What's the worst experience you've had with AI?", { type:"long", why:"We'd rather know what's burned you. Often the best lessons of the day come from working through these together." }),
+  ]),
+
+  section(3, "Your workflow", "What you actually do each week. The most valuable section of this survey.", "#0F766E", [
+    q("What 3 tasks take up most of your time each week?", { type:"longer", required:true, why:"Don't worry about whether they're AI-suitable. Just list the things that fill your week." }),
+    q("Which of those tasks are repetitive (you do them the same way each time)?", { type:"long" }),
+    q("What's one task you would gladly never do again?", { type:"long", why:"Be specific. 'Email' is too vague. 'Replying to client questions about pricing' is perfect." }),
+    q("What's one task you secretly love that you'd never want to automate?", { type:"long", why:"Just as important as what you'd automate. Tells us where the craft lives in your work." }),
+  ]),
+
+  section(4, "Hopes and concerns", "What you want from the workshop and what's making you uneasy. Both are useful.", "#0F766E", [
+    q("What do you hope to learn at this workshop?", { type:"long", required:true }),
+    q("What's one thing you'd love to be able to do but currently can't?", { type:"long" }),
+    q("What are you nervous about?", { type:"check", options:["My job being replaced or changed", "The tech being too complex for me", "Looking dumb in front of colleagues", "Privacy or data concerns", "Wasting time on something that won't actually help", "Not nervous about anything"] }),
+    q("What would make this workshop a waste of time for you?", { type:"long", why:"The most useful question in this survey. We'd rather know now than find out from your face at 3pm on the day." }),
+  ]),
+
+  section(5, "Tools and tech", "Where you work and what you work in. Affects what we install and demo.", "#0F766E", [
+    q("How comfortable are you with new software in general?", { type:"scale", min:1, max:10, lowLabel:"1 · Avoid it", highLabel:"10 · Love trying it" }),
+    q("Do you have admin rights on your work computer?", { type:"radio", options:["Yes, I can install software myself", "No, IT installs everything", "I'm not sure"] }),
+    q("What device do you primarily work on?", { type:"radio", options:["Windows laptop or desktop", "Mac", "Mostly tablet or iPad", "Mostly phone"] }),
+    q("Which of these do you spend the most time in each day?", { type:"check", options:["Word documents", "Excel or Google Sheets", "PowerPoint or Slides", "Email (Outlook, Gmail)", "PDFs", "Slack, Teams, or chat tools", "CRM or industry-specific software", "Browser or web research"] }),
+  ]),
+
+  section(6, "Anything else", "Open mic.", "#0F766E", [
+    q("Anything else you'd like us to know before the workshop?", { type:"long" }),
+    q("Would you prefer to be addressed by name during the workshop or kept anonymous?", { type:"radio", options:["Happy to be named", "Prefer to stay anonymous", "Use my role but not my name"] }),
+  ]),
+].join("");
+
+// ───────────── BYO PROBLEM FORM ─────────────
+const byopFormHtml = [
+  section(1, "The task", "What you'd love to hand over to a smart assistant.", "#BE185D", [
+    q("In one sentence, what's the task you'd love AI to handle?", { type:"long", required:true, why:"Don't overthink it. Examples: 'Drafting weekly project status updates,' 'Replying to refund requests,' 'Summarising long client emails.'" }),
+    q("What category does it fall into?", { type:"radio", options:["Writing or drafting (emails, reports, posts)", "Summarising (long things into short things)", "Analysing or extracting (pulling info from documents)", "Formatting or restructuring", "Research (finding things online or in files)", "Calculating or comparing", "Following up or chasing", "Other"] }),
+    q("How often do you do this task?", { type:"radio", options:["Multiple times a day", "Once a day", "A few times a week", "Weekly", "Monthly or less"] }),
+    q("How long does it typically take you each time?", { type:"radio", options:["Under 5 minutes", "5-15 minutes", "15-30 minutes", "30-60 minutes", "Over an hour"] }),
+    q("Roughly how many people in your team do this same kind of task?", { type:"radio", options:["Just me", "2-3 of us", "4-10 of us", "Most of the team", "Everyone in some form"] }),
+  ]),
+
+  section(2, "What it looks like today", "Walk us through your current process. Rough and messy is fine.", "#BE185D", [
+    q("Walk us through how you currently do this task", { type:"longer", required:true, why:"Numbered steps are great but not required. Even one paragraph is enough." }),
+    q("What inputs do you start with?", { type:"check", options:["An email or chat message", "A meeting or call transcript", "A PDF or document", "A spreadsheet", "A voice memo or recording", "A blank page", "Information from a tool or system"] }),
+    q("What does the finished output look like?", { type:"long", why:"What format does it end up in? Email, doc, post, spreadsheet row, message in a system?" }),
+    q("Where does the output usually go?", { type:"check", options:["Sent as an email", "Saved in a document folder", "Posted to a chat tool (Slack, Teams)", "Entered into a CRM or system", "Sent to a client or external party", "Kept in my own notes", "Used in a meeting"] }),
+  ]),
+
+  section(3, "What's hard about it", "Where the friction lives.", "#BE185D", [
+    q("What part is most time-consuming?", { type:"long" }),
+    q("What part is most error-prone or where do mistakes happen?", { type:"long" }),
+    q("What does a 'good' output look like, vs a 'bad' one?", { type:"long", why:"What separates a quick lazy version from one you'd be proud to send. Helps us build a skill that hits the right bar." }),
+    q("Are there parts you genuinely don't want to outsource?", { type:"long", why:"Judgment calls, client-specific knowledge, parts where your voice matters. Knowing this lets us build a skill that keeps you in the loop where it counts." }),
+  ]),
+
+  section(4, "Optional uploads", "If you have an example, share it. If not, no stress.", "#BE185D", [
+    q("Can you share an example input?", { type:"upload", why:"Real example or fully anonymised version. Helps us build a much better skill on the day." }),
+    q("Can you share an example of a 'good' output you've produced?", { type:"upload", why:"Even one example is gold. Lets us see your standard." }),
+  ]),
+
+  section(5, "Permission", "How you'd like us to handle your submission during the workshop.", "#BE185D", [
+    q("Are you happy for this task to be used as a live demo during the workshop?", { type:"radio", required:true, options:["Yes, use my submission and name me", "Yes, but please anonymise it", "No, just keep it for facilitator reference"] }),
+    q("Anything else we should know?", { type:"long" }),
+  ]),
+].join("");
+
+document.getElementById("client-form-content").innerHTML = clientFormHtml;
+document.getElementById("staff-form-content").innerHTML = staffFormHtml;
+document.getElementById("byop-form-content").innerHTML = byopFormHtml;
+
+function switchTab(tab) {
+  ["overview","client","staff","byop"].forEach(t => {
+    document.getElementById("panel-" + t).style.display = t === tab ? "block" : "none";
+    document.getElementById("tab-" + t).classList.toggle("active", t === tab);
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+</script>
+</body>
+</html>

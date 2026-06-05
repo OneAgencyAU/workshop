@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Workshops · Offering Brainstorm</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: #F8FAFC;
+    color: #111827;
+    min-height: 100vh;
+    padding: 0 0 80px;
+  }
+
+  /* Header */
+  .page-header {
+    background: #fff;
+    border-bottom: 1px solid #E2E8F0;
+    padding: 28px 40px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .page-header-top {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    margin-bottom: 20px; flex-wrap: wrap; gap: 16px;
+  }
+  .page-title { font-size: 22px; font-weight: 600; color: #111827; }
+  .page-subtitle { font-size: 13px; color: #64748B; margin-top: 3px; }
+  .badge-duo { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+  .badge {
+    font-size: 11px; font-weight: 600; padding: 3px 10px;
+    border-radius: 20px; letter-spacing: 0.3px;
+  }
+  .badge-jordan { background: #EDE9FE; color: #5B21B6; }
+  .badge-alex   { background: #DBEAFE; color: #1E40AF; }
+  .badge-status { background: #FEE2E2; color: #991B1B; }
+
+  /* Tabs */
+  .tabs { display: flex; gap: 0; overflow-x: auto; }
+  .tab {
+    padding: 10px 16px; font-size: 13px; font-weight: 500; cursor: pointer;
+    border-bottom: 2px solid transparent; color: #64748B;
+    transition: all 0.15s; user-select: none;
+    display: flex; align-items: center; gap: 7px; white-space: nowrap;
+  }
+  .tab:hover { color: #111827; }
+  .tab.active { color: #5B21B6; border-bottom-color: #5B21B6; }
+  .tab-icon { font-size: 15px; }
+
+  /* Content */
+  .content { max-width: 880px; margin: 0 auto; padding: 32px 20px 0; }
+
+  /* Philosophy banner */
+  .philosophy {
+    background: #EDE9FE;
+    border-left: 4px solid #7C3AED;
+    border-radius: 0 10px 10px 0;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+  }
+  .philosophy-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 1px;
+    color: #7C3AED; text-transform: uppercase; margin-bottom: 6px;
+  }
+  .philosophy-text { font-size: 15px; font-weight: 600; color: #111827; line-height: 1.5; }
+  .philosophy-sub { font-size: 13px; color: #475569; line-height: 1.55; margin-top: 8px; font-weight: 400; }
+
+  /* Strategic frame grid (Overview tab) */
+  .gap-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    margin-bottom: 32px;
+  }
+  @media (max-width: 760px) { .gap-grid { grid-template-columns: 1fr; } }
+  .gap-card {
+    background: #fff; border: 1px solid #E2E8F0;
+    border-radius: 10px; padding: 16px 18px;
+  }
+  .gap-card-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.8px;
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  .gap-card-title { font-size: 14px; font-weight: 600; color: #111827; margin-bottom: 6px; }
+  .gap-card-body { font-size: 12.5px; color: #475569; line-height: 1.55; }
+
+  /* Track divider */
+  .track-divider {
+    display: flex; align-items: center; gap: 12px;
+    margin: 28px 0 12px;
+  }
+  .track-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.8px;
+    text-transform: uppercase; white-space: nowrap;
+  }
+  .track-line { flex: 1; height: 1px; }
+
+  /* Quick wins banner */
+  .quickwins {
+    background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+    border: 1px solid #FDE68A;
+    border-radius: 10px; padding: 14px 18px;
+    margin-bottom: 24px;
+  }
+  .quickwins-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 1px;
+    color: #B45309; text-transform: uppercase; margin-bottom: 8px;
+  }
+  .quickwins-list {
+    list-style: none; display: flex; flex-direction: column; gap: 6px;
+  }
+  .quickwins-list li {
+    font-size: 13px; color: #78350F; line-height: 1.5;
+    padding-left: 18px; position: relative;
+  }
+  .quickwins-list li::before {
+    content: "→"; position: absolute; left: 0; color: #D97706; font-weight: 700;
+  }
+
+  /* Idea card */
+  .idea-card {
+    background: #fff;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: box-shadow 0.15s;
+  }
+  .idea-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+
+  .idea-header {
+    display: flex; align-items: stretch; gap: 0;
+    cursor: pointer; user-select: none;
+  }
+
+  .idea-badge {
+    width: 46px; min-width: 46px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; color: #fff;
+    padding: 16px 0;
+  }
+
+  .idea-body { flex: 1; padding: 14px 14px 14px 16px; }
+
+  .idea-title-row {
+    display: flex; align-items: center; flex-wrap: wrap;
+    gap: 6px; margin-bottom: 4px;
+  }
+  .idea-title { font-size: 14px; font-weight: 600; color: #111827; }
+
+  .chip {
+    font-size: 10.5px; font-weight: 600; padding: 2px 8px;
+    border-radius: 20px; letter-spacing: 0.2px; white-space: nowrap;
+  }
+
+  /* Category chips */
+  .chip-free      { background: #DCFCE7; color: #166534; }
+  .chip-oneoff    { background: #DBEAFE; color: #1E40AF; }
+  .chip-recurring { background: #CCFBF1; color: #0F766E; }
+  .chip-enterprise{ background: #FFEDD5; color: #C2410C; }
+  .chip-funnel    { background: #FCE7F3; color: #BE185D; }
+  .chip-product   { background: #E0E7FF; color: #3730A3; }
+
+  /* Priority chips */
+  .chip-must   { background: #FEE2E2; color: #991B1B; }
+  .chip-should { background: #FEF3C7; color: #92400E; }
+  .chip-nice   { background: #F3F4F6; color: #4B5563; }
+
+  .idea-meta {
+    padding: 14px 14px 14px 6px;
+    color: #94A3B8; font-size: 11.5px; font-weight: 500;
+    white-space: nowrap; text-align: right;
+  }
+  .idea-price { color: #334155; font-weight: 700; font-size: 12.5px; }
+  .idea-price-sub { color: #94A3B8; font-size: 10.5px; margin-top: 2px; }
+
+  .idea-chevron {
+    padding: 16px 16px 16px 8px;
+    color: #CBD5E1; font-size: 13px;
+    transition: transform 0.2s;
+    display: flex; align-items: center;
+  }
+  .idea-card.open .idea-chevron { transform: rotate(180deg); }
+
+  .idea-content {
+    display: none;
+    padding: 0 16px 16px 62px;
+    border-top: 1px solid #F1F5F9;
+  }
+  .idea-card.open .idea-content { display: block; }
+
+  .idea-description {
+    font-size: 13px; color: #475569; line-height: 1.6;
+    margin: 12px 0 12px;
+  }
+
+  .idea-why {
+    background: #F8FAFC;
+    border-left: 3px solid #5B21B6;
+    border-radius: 0 6px 6px 0;
+    padding: 10px 14px;
+    font-size: 12.5px; color: #334155; line-height: 1.55;
+    margin-bottom: 10px;
+  }
+  .idea-why strong { font-weight: 600; color: #5B21B6; }
+
+  .idea-deliv {
+    background: #ECFEFF;
+    border-left: 3px solid #0F766E;
+    border-radius: 0 6px 6px 0;
+    padding: 10px 14px;
+    font-size: 12.5px; color: #134E4A; line-height: 1.55;
+  }
+  .idea-deliv strong { font-weight: 600; color: #0F766E; }
+
+  /* Revenue ladder visual */
+  .ladder {
+    display: flex; flex-direction: column; gap: 6px;
+    margin-top: 24px;
+  }
+  .ladder-row {
+    background: #fff; border: 1px solid #E2E8F0;
+    border-radius: 10px; padding: 14px 18px;
+    display: flex; align-items: center; gap: 16px;
+    transition: transform 0.15s;
+  }
+  .ladder-row:hover { transform: translateX(4px); }
+  .ladder-tier {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.8px;
+    text-transform: uppercase; min-width: 90px;
+    padding: 4px 10px; border-radius: 20px; text-align: center;
+  }
+  .ladder-tier-1 { background: #DCFCE7; color: #166534; }
+  .ladder-tier-2 { background: #DBEAFE; color: #1E40AF; }
+  .ladder-tier-3 { background: #CCFBF1; color: #0F766E; }
+  .ladder-tier-4 { background: #FFEDD5; color: #C2410C; }
+  .ladder-tier-5 { background: #FCE7F3; color: #BE185D; }
+  .ladder-body { flex: 1; }
+  .ladder-name { font-size: 14px; font-weight: 600; color: #111827; }
+  .ladder-desc { font-size: 12px; color: #64748B; margin-top: 3px; line-height: 1.5; }
+  .ladder-price {
+    font-size: 14px; font-weight: 700; color: #334155;
+    text-align: right; white-space: nowrap; min-width: 120px;
+  }
+  .ladder-price-sub { font-size: 10.5px; color: #94A3B8; margin-top: 2px; font-weight: 500; }
+
+  @media (max-width: 600px) {
+    .ladder-row { flex-wrap: wrap; }
+    .ladder-tier { min-width: 0; }
+    .ladder-price { text-align: left; }
+  }
+
+  /* Section intro */
+  .section-intro {
+    font-size: 13.5px; color: #475569; line-height: 1.65;
+    margin: 0 0 22px;
+  }
+
+  /* Legend */
+  .legend {
+    display: flex; gap: 14px; flex-wrap: wrap;
+    margin-top: 20px; padding: 14px 16px;
+    background: #F8FAFC; border-radius: 8px;
+    border: 1px solid #E2E8F0;
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: #64748B; }
+
+  /* Mobile */
+  @media (max-width: 600px) {
+    .page-header { padding: 16px 16px 0; }
+    .page-title { font-size: 17px; }
+    .page-subtitle { font-size: 12px; }
+    .tab { padding: 10px 10px; font-size: 12px; gap: 5px; }
+    .tab-icon { font-size: 13px; }
+    .content { padding: 20px 12px 0; }
+    .philosophy { padding: 14px 14px; }
+    .philosophy-text { font-size: 13px; }
+    .philosophy-sub { font-size: 12px; }
+    .idea-badge { width: 38px; min-width: 38px; font-size: 11px; }
+    .idea-body { padding: 12px 8px 12px 12px; }
+    .idea-title { font-size: 13px; }
+    .chip { font-size: 10px; padding: 2px 6px; }
+    .idea-chevron { padding: 12px 10px 12px 4px; }
+    .idea-content { padding: 0 12px 14px 50px; }
+    .idea-description { font-size: 12px; }
+    .idea-why, .idea-deliv { font-size: 11.5px; }
+    .idea-meta { padding: 12px 6px 12px 4px; font-size: 10.5px; }
+    .idea-price { font-size: 11.5px; }
+    .idea-price-sub { font-size: 9.5px; }
+    .track-label { font-size: 10px; }
+    .ladder-row { padding: 12px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="page-header-top">
+    <div>
+      <div class="page-title">AI Workshops · Offering Brainstorm</div>
+      <div class="page-subtitle">Expanding the value layer around your existing course plan · 2026</div>
+      <div class="badge-duo">
+        <span class="badge badge-jordan">Jordan</span>
+        <span class="badge badge-alex">Trips</span>
+        <span class="badge badge-status">Working Draft</span>
+      </div>
+    </div>
+  </div>
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('overview')" id="tab-overview">
+      <span class="tab-icon">🧭</span> Overview
+    </div>
+    <div class="tab" onclick="switchTab('pre')" id="tab-pre">
+      <span class="tab-icon">📥</span> Pre-Workshop
+    </div>
+    <div class="tab" onclick="switchTab('during')" id="tab-during">
+      <span class="tab-icon">🎤</span> During Workshop
+    </div>
+    <div class="tab" onclick="switchTab('after')" id="tab-after">
+      <span class="tab-icon">🛟</span> Aftercare
+    </div>
+    <div class="tab" onclick="switchTab('enterprise')" id="tab-enterprise">
+      <span class="tab-icon">🏢</span> Enterprise
+    </div>
+    <div class="tab" onclick="switchTab('funnel')" id="tab-funnel">
+      <span class="tab-icon">🌱</span> Funnel & Community
+    </div>
+    <div class="tab" onclick="switchTab('skills')" id="tab-skills">
+      <span class="tab-icon">🧩</span> Skill Library
+    </div>
+    <div class="tab" onclick="switchTab('ladder')" id="tab-ladder">
+      <span class="tab-icon">📈</span> Revenue Ladder
+    </div>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- TAB: OVERVIEW                                   -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div id="panel-overview">
+
+    <div class="philosophy">
+      <div class="philosophy-label">Strategic Frame</div>
+      <div class="philosophy-text">Your workshop is excellent at delivering knowledge. The opportunity is to wrap it in a journey that compounds: qualify before, customise during, retain after.</div>
+      <div class="philosophy-sub">Right now the client touches you for one day and then drops into a self-serve Skool community. That is a leaky funnel. Each additional layer below adds a defensible revenue stream, deepens stickiness, and produces compounding social proof.</div>
+    </div>
+
+    <div class="track-divider">
+      <span class="track-label" style="color:#991B1B;">Gaps in the current plan</span>
+      <div class="track-line" style="background:#FEE2E2;"></div>
+    </div>
+
+    <div class="gap-grid">
+      <div class="gap-card" style="border-top:3px solid #DC2626;">
+        <div class="gap-card-label" style="color:#991B1B;">Gap 01</div>
+        <div class="gap-card-title">No discovery or qualification</div>
+        <div class="gap-card-body">Every workshop runs the same regardless of industry, team size, or AI maturity. A short discovery process unlocks pricing differentiation and tailors the day.</div>
+      </div>
+      <div class="gap-card" style="border-top:3px solid #DC2626;">
+        <div class="gap-card-label" style="color:#991B1B;">Gap 02</div>
+        <div class="gap-card-title">Thin tangible take-aways</div>
+        <div class="gap-card-body">Attendees leave with skills and Skool access. The room itself is missing physical artefacts (workbooks, certificates, recordings, roadmaps) that make the day feel premium.</div>
+      </div>
+      <div class="gap-card" style="border-top:3px solid #DC2626;">
+        <div class="gap-card-label" style="color:#991B1B;">Gap 03</div>
+        <div class="gap-card-title">Aftercare is passive</div>
+        <div class="gap-card-body">Skool exists, but nothing structurally pulls clients back to you. No QBR, no champion program, no annual refresher. Knowledge fades, behaviour reverts, and you never see them again.</div>
+      </div>
+      <div class="gap-card" style="border-top:3px solid #DC2626;">
+        <div class="gap-card-label" style="color:#991B1B;">Gap 04</div>
+        <div class="gap-card-title">Mid and high-ticket recurring is missing</div>
+        <div class="gap-card-body">Skool at A$185/user/yr is a small-ticket layer. The economics of an agency need a A$2k-A$5k/month retainer band and a A$10k+ enterprise band. Both are easy to add.</div>
+      </div>
+      <div class="gap-card" style="border-top:3px solid #DC2626;">
+        <div class="gap-card-label" style="color:#991B1B;">Gap 05</div>
+        <div class="gap-card-title">No top-of-funnel</div>
+        <div class="gap-card-body">A$3k workshops do not sell themselves cold. You need a free webinar, an AI readiness quiz, a lead magnet, or a podcast feeding the pipeline.</div>
+      </div>
+      <div class="gap-card" style="border-top:3px solid #DC2626;">
+        <div class="gap-card-label" style="color:#991B1B;">Gap 06</div>
+        <div class="gap-card-title">No outcome measurement</div>
+        <div class="gap-card-body">If a client cannot prove ROI six months later they will not refer you. A simple adoption KPI dashboard solves this and unlocks renewals.</div>
+      </div>
+    </div>
+
+    <div class="track-divider">
+      <span class="track-label" style="color:#0F766E;">Brainstorm structure</span>
+      <div class="track-line" style="background:#CCFBF1;"></div>
+    </div>
+
+    <div class="section-intro">
+      The next five tabs walk through the full client journey, with one tab per phase. Each idea is tagged by <strong>category</strong> (Free, One-off, Recurring, Enterprise, Funnel, Product) and <strong>priority</strong> (Must-have, Should-have, Nice-to-have). The final tab visualises the full <strong>Revenue Ladder</strong>, showing how each layer feeds the next.
+    </div>
+
+    <div class="quickwins">
+      <div class="quickwins-label">Top 5 to add first</div>
+      <ul class="quickwins-list">
+        <li>Discovery call before every workshop. Free, 30 min. Qualifies leads and tailors the day. (Pre #01)</li>
+        <li>Pre-workshop "Bring your own problem" form. Personalises Module 05 and 08. (Pre #05)</li>
+        <li>90-day workflow audit. Returns you to the client after the workshop fades. (After #05)</li>
+        <li>Internal Champion certification. Anchors a 3-month aftercare program. (After #08)</li>
+        <li>Free AI Readiness Quiz on your site. Top-of-funnel lead magnet. (Funnel #02)</li>
+      </ul>
+    </div>
+
+    <div class="legend">
+      <div class="legend-item"><span class="chip chip-free">Free</span> No charge, included or lead magnet</div>
+      <div class="legend-item"><span class="chip chip-oneoff">One-off</span> Single-purchase add-on</div>
+      <div class="legend-item"><span class="chip chip-recurring">Recurring</span> Monthly or annual</div>
+      <div class="legend-item"><span class="chip chip-enterprise">Enterprise</span> High-ticket bespoke</div>
+      <div class="legend-item"><span class="chip chip-funnel">Funnel</span> Lead generation</div>
+      <div class="legend-item"><span class="chip chip-product">Product</span> Productised offering</div>
+      <div class="legend-item"><span class="chip chip-must">Must</span> Build first</div>
+      <div class="legend-item"><span class="chip chip-should">Should</span> Build soon</div>
+      <div class="legend-item"><span class="chip chip-nice">Nice</span> Build later</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- TAB: PRE-WORKSHOP                               -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div id="panel-pre" style="display:none;">
+
+    <div class="philosophy" style="background:#DBEAFE;border-left-color:#1E40AF;">
+      <div class="philosophy-label" style="color:#1E40AF;">Pre-Workshop · The Setup Phase</div>
+      <div class="philosophy-text">Every minute spent qualifying, customising, and priming attendees before the day pays back tenfold in the room.</div>
+      <div class="philosophy-sub">This phase sells the workshop as <em>their</em> workshop instead of a generic event. It also lets you tier pricing fairly (a 30-person mining services company should not pay the same as an 8-person legal firm).</div>
+    </div>
+
+    <div class="quickwins">
+      <div class="quickwins-label">Quickest wins in this phase</div>
+      <ul class="quickwins-list">
+        <li>Discovery call (free, sets up everything else)</li>
+        <li>Bring-your-own-problem form (transforms Modules 05 and 08)</li>
+        <li>Cowork install checklist 48hr prior (saves 30 min of Day-of friction)</li>
+      </ul>
+    </div>
+
+    <div id="pre-cards"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- TAB: DURING WORKSHOP                            -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div id="panel-during" style="display:none;">
+
+    <div class="philosophy" style="background:#FFEDD5;border-left-color:#C2410C;">
+      <div class="philosophy-label" style="color:#C2410C;">During Workshop · The Experience</div>
+      <div class="philosophy-text">The room itself is your single best marketing asset. Engineer the day to produce artefacts, testimonials, and champions.</div>
+      <div class="philosophy-sub">Most of these additions cost you nothing extra in delivery but materially raise the perceived value of the day. They also generate content (recordings, photos, case studies) that fuels the funnel.</div>
+    </div>
+
+    <div class="quickwins">
+      <div class="quickwins-label">Quickest wins in this phase</div>
+      <ul class="quickwins-list">
+        <li>Workflow mapping exercise (turns abstract learning into a personal asset)</li>
+        <li>Skill-of-you build (every attendee leaves with a personalised skill)</li>
+        <li>LinkedIn-shareable certificate (free social proof for you)</li>
+      </ul>
+    </div>
+
+    <div id="during-cards"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- TAB: AFTERCARE                                  -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div id="panel-after" style="display:none;">
+
+    <div class="philosophy" style="background:#CCFBF1;border-left-color:#0F766E;">
+      <div class="philosophy-label" style="color:#0F766E;">Aftercare · The Retention Layer</div>
+      <div class="philosophy-text">This is where the business gets built. The workshop wins the logo; aftercare turns the logo into recurring revenue.</div>
+      <div class="philosophy-sub">Without structured aftercare, AI adoption fades within 6 weeks. With it, you become the company's trusted AI partner for years. Every offer below is designed to either pull the client back to you (touchpoint) or prove ongoing ROI (renewal anchor).</div>
+    </div>
+
+    <div class="quickwins">
+      <div class="quickwins-label">Quickest wins in this phase</div>
+      <ul class="quickwins-list">
+        <li>Same-day follow-up email with their custom skills attached</li>
+        <li>30-day cohort office hours (60 min weekly drop-in for one month)</li>
+        <li>90-day workflow audit (paid, returns you on-site)</li>
+      </ul>
+    </div>
+
+    <div id="after-cards"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- TAB: ENTERPRISE                                 -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div id="panel-enterprise" style="display:none;">
+
+    <div class="philosophy" style="background:#E0E7FF;border-left-color:#3730A3;">
+      <div class="philosophy-label" style="color:#3730A3;">Enterprise · Productised High-Ticket</div>
+      <div class="philosophy-text">A handful of A$10k to A$50k engagements can match the revenue of dozens of workshops, with less travel and more depth.</div>
+      <div class="philosophy-sub">These are the offerings you upsell to companies who finished the workshop, loved it, and now want you to actually build something. Each is repeatable and scalable once you have done it twice.</div>
+    </div>
+
+    <div class="quickwins">
+      <div class="quickwins-label">Quickest wins in this phase</div>
+      <ul class="quickwins-list">
+        <li>Custom AI Assistant build (the natural upsell after the workshop)</li>
+        <li>AI Governance & Policy package (every company will need one)</li>
+        <li>Build-with-You sprint (productised 2-week embedded engagement)</li>
+      </ul>
+    </div>
+
+    <div id="enterprise-cards"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- TAB: FUNNEL & COMMUNITY                         -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div id="panel-funnel" style="display:none;">
+
+    <div class="philosophy" style="background:#FCE7F3;border-left-color:#BE185D;">
+      <div class="philosophy-label" style="color:#BE185D;">Funnel & Community · The Top of Pipeline</div>
+      <div class="philosophy-text">A$3k workshops do not sell themselves cold. Build a steady stream of free content, free assessments, and community moments that feed paid offers.</div>
+      <div class="philosophy-sub">Most of these compound: a podcast in year one is small, in year three it is the reason clients find you. Same with newsletter, case studies, and Skool. Start now, regardless of how thin the audience feels.</div>
+    </div>
+
+    <div class="quickwins">
+      <div class="quickwins-label">Quickest wins in this phase</div>
+      <ul class="quickwins-list">
+        <li>Free AI Readiness Quiz on your site (Typeform, ungated leadgen)</li>
+        <li>Free monthly public webinar (60 min, evergreen recording)</li>
+        <li>Referral commission for past clients (10 percent of next workshop)</li>
+      </ul>
+    </div>
+
+    <div id="funnel-cards"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- TAB: SKILL LIBRARY                              -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div id="panel-skills" style="display:none;">
+
+    <div class="philosophy" style="background:#FEF3C7;border-left-color:#92400E;">
+      <div class="philosophy-label" style="color:#92400E;">Skill Library · The Productised Catalog</div>
+      <div class="philosophy-text">Skills are the highest-margin product in your business. A skill written once is sold and resold. The library below is the spine of every quote you send.</div>
+      <div class="philosophy-sub">Skills sit in four bands: a generic role-agnostic pack (your existing A$400 offer), eight role-based packs that any office team needs, eleven industry packs that target a specific vertical, and the bespoke custom skill tier for workflows nothing else covers. Click any pack to see the skills inside.</div>
+    </div>
+
+    <div class="quickwins">
+      <div class="quickwins-label">How to sell the library</div>
+      <ul class="quickwins-list">
+        <li>Generic pack is the entry SKU. Bundle it free with every workshop above two-thirds day.</li>
+        <li>Role-based packs are the upsell during quote time. "Which department needs this first?"</li>
+        <li>Industry packs are the credibility play. Lead with the pack that matches their sector.</li>
+        <li>Custom skills are the QBR upsell. Built one at a time from real workflow data.</li>
+      </ul>
+    </div>
+
+    <!-- Generic pack -->
+    <div class="track-divider">
+      <span class="track-label" style="color:#5B21B6;">Generic Pack · Role-Agnostic Essentials</span>
+      <div class="track-line" style="background:#EDE9FE;"></div>
+    </div>
+    <div id="skills-generic"></div>
+
+    <!-- Role-based packs -->
+    <div class="track-divider" style="margin-top:28px;">
+      <span class="track-label" style="color:#1E40AF;">Role-Based Packs · For Office Functions</span>
+      <div class="track-line" style="background:#DBEAFE;"></div>
+    </div>
+    <div id="skills-role"></div>
+
+    <!-- Industry packs -->
+    <div class="track-divider" style="margin-top:28px;">
+      <span class="track-label" style="color:#C2410C;">Industry Packs · Vertical-Specific Bundles</span>
+      <div class="track-line" style="background:#FFEDD5;"></div>
+    </div>
+    <div id="skills-industry"></div>
+
+    <!-- Custom skills -->
+    <div class="track-divider" style="margin-top:28px;">
+      <span class="track-label" style="color:#BE185D;">Custom Skills · Bespoke One-Offs</span>
+      <div class="track-line" style="background:#FCE7F3;"></div>
+    </div>
+    <div id="skills-custom"></div>
+
+    <!-- Summary stats -->
+    <div style="display:flex;gap:12px;margin-top:28px;flex-wrap:wrap;">
+      <div style="background:#EDE9FE;border-radius:8px;padding:10px 16px;text-align:center;flex:1;min-width:120px;">
+        <div style="font-size:22px;font-weight:700;color:#5B21B6;" id="stats-total-skills">·</div>
+        <div style="font-size:11px;color:#7C3AED;font-weight:600;">total skills</div>
+      </div>
+      <div style="background:#DBEAFE;border-radius:8px;padding:10px 16px;text-align:center;flex:1;min-width:120px;">
+        <div style="font-size:22px;font-weight:700;color:#1E40AF;" id="stats-role-packs">·</div>
+        <div style="font-size:11px;color:#1E40AF;font-weight:600;">role packs</div>
+      </div>
+      <div style="background:#FFEDD5;border-radius:8px;padding:10px 16px;text-align:center;flex:1;min-width:120px;">
+        <div style="font-size:22px;font-weight:700;color:#C2410C;" id="stats-industry-packs">·</div>
+        <div style="font-size:11px;color:#C2410C;font-weight:600;">industry packs</div>
+      </div>
+      <div style="background:#FCE7F3;border-radius:8px;padding:10px 16px;text-align:center;flex:1;min-width:120px;">
+        <div style="font-size:22px;font-weight:700;color:#BE185D;" id="stats-custom-examples">·</div>
+        <div style="font-size:11px;color:#BE185D;font-weight:600;">custom examples</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- TAB: REVENUE LADDER                             -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div id="panel-ladder" style="display:none;">
+
+    <div class="philosophy">
+      <div class="philosophy-label">Revenue Ladder</div>
+      <div class="philosophy-text">Every offer should either move the client up a rung or stop them falling off the ladder entirely.</div>
+      <div class="philosophy-sub">The ladder below shows the seven natural price tiers in this business. Read it top to bottom as a client journey: someone discovers you via free content, takes a quiz, attends a workshop, upgrades to a retainer, eventually commissions an enterprise build, and stays in your community for years.</div>
+    </div>
+
+    <div id="ladder-rows"></div>
+
+    <div class="track-divider" style="margin-top:32px;">
+      <span class="track-label" style="color:#5B21B6;">Annual revenue model per client (illustrative)</span>
+      <div class="track-line" style="background:#EDE9FE;"></div>
+    </div>
+
+    <div style="background:#fff;border:1px solid #E2E8F0;border-radius:10px;overflow:hidden;margin-top:14px;">
+      <table style="width:100%;border-collapse:collapse;font-size:13px;">
+        <thead>
+          <tr style="background:#F8FAFC;border-bottom:1px solid #E2E8F0;">
+            <th style="padding:12px 16px;text-align:left;font-weight:600;color:#334155;">Client tier</th>
+            <th style="padding:12px 16px;text-align:left;font-weight:500;color:#64748B;">Typical mix</th>
+            <th style="padding:12px 16px;text-align:right;font-weight:600;color:#334155;">Year 1</th>
+            <th style="padding:12px 16px;text-align:right;font-weight:600;color:#334155;">Recurring (Y2+)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid #F1F5F9;">
+            <td style="padding:12px 16px;font-weight:600;color:#166534;">Light</td>
+            <td style="padding:12px 16px;color:#64748B;">Half-day workshop + generic skill pack + 5 Skool seats</td>
+            <td style="padding:12px 16px;text-align:right;font-weight:600;">A$4,325</td>
+            <td style="padding:12px 16px;text-align:right;font-weight:600;color:#0F766E;">A$925/yr</td>
+          </tr>
+          <tr style="border-bottom:1px solid #F1F5F9;background:#FAFAFA;">
+            <td style="padding:12px 16px;font-weight:600;color:#1E40AF;">Standard</td>
+            <td style="padding:12px 16px;color:#64748B;">Two-thirds workshop + industry pack + 90-day audit + 15 Skool seats</td>
+            <td style="padding:12px 16px;text-align:right;font-weight:600;">A$10,525</td>
+            <td style="padding:12px 16px;text-align:right;font-weight:600;color:#0F766E;">A$2,775/yr</td>
+          </tr>
+          <tr style="border-bottom:1px solid #F1F5F9;">
+            <td style="padding:12px 16px;font-weight:600;color:#C2410C;">Growth</td>
+            <td style="padding:12px 16px;color:#64748B;">Full-day workshop + Champion cert + monthly retainer + 30 Skool seats</td>
+            <td style="padding:12px 16px;text-align:right;font-weight:600;">A$38,000</td>
+            <td style="padding:12px 16px;text-align:right;font-weight:600;color:#0F766E;">A$30,550/yr</td>
+          </tr>
+          <tr style="background:#FAFAFA;">
+            <td style="padding:12px 16px;font-weight:600;color:#3730A3;">Enterprise</td>
+            <td style="padding:12px 16px;color:#64748B;">Full-day + Build-with-You sprint + Custom AI Assistant + QBR retainer + 60 seats</td>
+            <td style="padding:12px 16px;text-align:right;font-weight:600;">A$78,600</td>
+            <td style="padding:12px 16px;text-align:right;font-weight:600;color:#0F766E;">A$35,100/yr</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="margin-top:18px;font-size:12px;color:#94A3B8;line-height:1.5;">
+      Illustrative only. The point is the shape of the curve: even a small number of Growth and Enterprise clients carry the business while Light and Standard clients fund top-of-funnel content.
+    </div>
+  </div>
+
+</div>
+
+<script>
+const CATEGORY_CHIPS = {
+  free:       { cls: "chip-free",       label: "Free" },
+  oneoff:     { cls: "chip-oneoff",     label: "One-off" },
+  recurring:  { cls: "chip-recurring",  label: "Recurring" },
+  enterprise: { cls: "chip-enterprise", label: "Enterprise" },
+  funnel:     { cls: "chip-funnel",     label: "Funnel" },
+  product:    { cls: "chip-product",    label: "Product" },
+};
+const PRIORITY_CHIPS = {
+  must:   { cls: "chip-must",   label: "Must" },
+  should: { cls: "chip-should", label: "Should" },
+  nice:   { cls: "chip-nice",   label: "Nice" },
+};
+
+// ───────────── PRE-WORKSHOP IDEAS ─────────────
+const PRE_IDEAS = [
+  { num:"01", title:"Discovery & scoping call", cat:"free", pri:"must",
+    price:"Free", priceSub:"30 min, pre-sale",
+    desc:"A short call before any workshop quote. You learn their team size, industry, current AI maturity, and what success looks like. They feel heard before paying a cent.",
+    why:"It is the cheapest way to triple your close rate. Without it you are quoting blind; with it you can recommend the right format and start tailoring Modules 05 and 08 weeks in advance.",
+    deliv:"Internal scoping doc (industry, team size, pain points, AI comfort score) that informs everything downstream." },
+
+  { num:"02", title:"AI Readiness Assessment", cat:"product", pri:"must",
+    price:"A$0 lead magnet · A$500 detailed",
+    desc:"Staff complete a 5-minute survey before the workshop. Output is an AI Comfort Score per person, a heatmap of company-wide readiness, and recommended module emphasis.",
+    why:"Doubles as a leadgen tool when you make the lite version public. Once a CFO sees their team scored 34 out of 100, the workshop sells itself.",
+    deliv:"PDF report with comfort scores, recommended workshop format, and 5 prioritised opportunities. Branded co-design with the client." },
+
+  { num:"03", title:"Stakeholder kickoff call (leadership only)", cat:"oneoff", pri:"should",
+    price:"Included for full-day · A$750 add-on",
+    desc:"60-minute call with the owner or exec team a week before the workshop. Aligns on outcomes, KPIs, AI policy posture, and what they want to see by end of Q1.",
+    why:"Leadership buy-in is the single biggest predictor of adoption. This call also surfaces upsell hooks (governance, custom builds) before you walk in.",
+    deliv:"Leadership brief: agreed outcomes, success metrics, recommended next steps post-workshop." },
+
+  { num:"04", title:"Cowork install verification email", cat:"free", pri:"must",
+    price:"Free", priceSub:"included",
+    desc:"Automated email 48 hours before the workshop with install link, folder structure recommendation, and a one-page checklist. Includes a Loom video walkthrough.",
+    why:"Without this you waste the first 20 to 40 minutes of Module 02 troubleshooting installs. With it, you start Module 03 on time.",
+    deliv:"Branded checklist PDF and a 3-minute Loom video. Reusable across every workshop." },
+
+  { num:"05", title:"Bring-your-own-problem form", cat:"free", pri:"must",
+    price:"Free", priceSub:"included",
+    desc:"Each attendee submits one repetitive task they want help with via a short form. Submissions are used to make Module 05 (use cases) and Module 08 (custom skills) genuinely personal.",
+    why:"Personalisation is the difference between a workshop that gets a polite nod and one that gets a testimonial. This costs nothing and changes everything.",
+    deliv:"Workshop facilitator gets a sorted list of attendee pain points, mapped to module timing." },
+
+  { num:"06", title:"Branded welcome pack", cat:"oneoff", pri:"nice",
+    price:"A$50 to A$150 per attendee",
+    desc:"Physical kit posted before the day or handed out on arrival: branded notebook, pen, sticker pack, USB with starter skills, printed quick-reference card.",
+    why:"The single cheapest way to make a workshop feel premium. Stickers in particular travel: when staff put one on their laptop you get accidental marketing for months.",
+    deliv:"Physical kit. Bundled into pricing or sold as a premium add-on." },
+
+  { num:"07", title:"Custom AI policy starter", cat:"oneoff", pri:"should",
+    price:"A$500 to A$1,500",
+    desc:"Draft a starter AI use policy tailored to the client before the workshop. Covers what data can and cannot go into Claude, vendor disclosures, and approval flow for new tools.",
+    why:"Every Aussie SME asks 'do we need a policy?' within 30 days of any AI training. Sell them the answer before they have to ask.",
+    deliv:"Branded policy document, ready for legal sign-off. Plus a 30-min walkthrough during Module 07." },
+
+  { num:"08", title:"Industry case study brief", cat:"free", pri:"should",
+    price:"Free", priceSub:"included for matched industries",
+    desc:"One-pager sent before the workshop showing how 3 similar businesses (real or anonymised) used AI to win. Sets the imagination before the room even gets going.",
+    why:"Removes the 'but does this work in our industry?' objection before it can be voiced. Reusable across every workshop in that industry.",
+    deliv:"Industry-specific PDFs you build once and reuse forever. Foundation for a future case study library." },
+];
+
+// ───────────── DURING WORKSHOP IDEAS ─────────────
+const DURING_IDEAS = [
+  { num:"01", title:"Live workflow mapping exercise", cat:"product", pri:"must",
+    price:"Included", priceSub:"15-25 min slot",
+    desc:"Guided exercise where each attendee maps a typical week, marks repetitive tasks, and ranks them by frequency and pain. Output is a personal workflow map.",
+    why:"Most staff cannot identify where AI helps because they have never named their workflows. This exercise turns abstract learning into a personal asset they can act on.",
+    deliv:"Each attendee leaves with a printed or digital workflow map. Becomes input for Module 08 custom skill build." },
+
+  { num:"02", title:"Skill-of-You build", cat:"product", pri:"must",
+    price:"Included for two-thirds and full-day",
+    desc:"During Module 08, every attendee builds a personalised .md skill from their own workflow rather than a generic example. Facilitator circulates and helps.",
+    why:"The moment someone uses a skill they built from their own work, they get it. Generic examples create polite agreement; personal ones create converts.",
+    deliv:"Every attendee leaves with at least one custom skill that solves their actual pain. They will use it Monday morning." },
+
+  { num:"03", title:"Department breakout pods", cat:"product", pri:"should",
+    price:"Included full-day only",
+    desc:"30-45 minute breakout pods split by function: sales, ops, finance, HR, admin. Each pod gets sector-specific demos and prompts.",
+    why:"Different departments have radically different AI use cases. A unified room loses people; breakouts keep everyone leaning in.",
+    deliv:"Per-pod prompt cards and a short readout when the room reconvenes. Pod facilitators can be junior to keep cost down." },
+
+  { num:"04", title:"Executive concurrent track", cat:"oneoff", pri:"should",
+    price:"A$1,500 to A$3,000 add-on",
+    desc:"While staff complete Foundations, the leadership team gets a 2-hour Strategic AI Adoption session: governance, ROI framework, change management, vendor strategy.",
+    why:"Owners and execs need a different conversation. Running it concurrently lets you charge more, keeps leadership engaged, and seeds enterprise upsells.",
+    deliv:"Leadership briefing pack: vendor matrix, 90-day roadmap, governance checklist." },
+
+  { num:"05", title:"Internal Champion identification", cat:"free", pri:"must",
+    price:"Free", priceSub:"during delivery",
+    desc:"Facilitators identify 1-2 standout attendees during the day who show natural fluency. Pre-pitch them on the post-workshop Champion certification.",
+    why:"Champions are how AI actually spreads inside a company. Spotting them during the workshop is the highest-leverage upsell handoff in the whole funnel.",
+    deliv:"Named champion list with reasoning. Pitched on Champion certification (After #08) within 48 hours." },
+
+  { num:"06", title:"Workshop certificate + LinkedIn badge", cat:"free", pri:"must",
+    price:"Free", priceSub:"branded asset",
+    desc:"Digital certificate of completion plus a LinkedIn-ready badge image. Sent same-day with a copy-paste LinkedIn post draft.",
+    why:"Most adults love badges. They post them on LinkedIn. That is free distribution and social proof for you, and recognition for them.",
+    deliv:"Certificate PDF, badge PNG, suggested LinkedIn copy. Set up once via Canva or Accredible, runs forever." },
+
+  { num:"07", title:"Capstone group challenge", cat:"product", pri:"should",
+    price:"Included full-day only",
+    desc:"Final 60-90 minutes: teams compete to solve a real company problem using the skills they just learned. Winner gets a prize, all teams get the workflows they built.",
+    why:"Ends the day on energy and proof: 'we just built something useful in 45 minutes.' Generates testimonial content and instant business value.",
+    deliv:"3-5 working AI workflows the company keeps. Bonus: photos and a hype recap reel for your socials." },
+
+  { num:"08", title:"Live screen recording per attendee", cat:"oneoff", pri:"nice",
+    price:"A$200 to A$500 add-on",
+    desc:"Optional opt-in: each attendee's screen recorded during the prompting and skill-building exercises. They get their own clip back so they can rewatch their work.",
+    why:"Reinforcement is the unsolved problem in adult training. Watching your own correct attempt back is a remarkably effective lock-in.",
+    deliv:"Per-attendee Loom or video file. Delivered within 48 hours via the welcome email." },
+
+  { num:"09", title:"Workbook (printed + digital fillable)", cat:"product", pri:"should",
+    price:"Included or A$30 to A$60 premium",
+    desc:"Fillable workbook that maps to the 12 modules. Spaces to capture their workflow map, their first skill, their privacy red lines, their 30-day plan.",
+    why:"Adults retain almost nothing from passive listening. A workbook they fill in becomes the reference document they actually look at later.",
+    deliv:"A4 printed workbook plus digital PDF (fillable). Reusable design across every workshop." },
+
+  { num:"10", title:"90-day AI Roadmap (drafted live)", cat:"product", pri:"should",
+    price:"Included full-day · A$750 add-on for shorter formats",
+    desc:"Facilitator co-drafts a 90-day adoption roadmap with leadership during lunch and the final session. Covers next workflows to automate, who owns what, when to bring you back.",
+    why:"This is the document that wins the renewal. It also lives on the CEO's desk, where it pulls you back into conversations you would otherwise miss.",
+    deliv:"Branded 1-page roadmap, jointly signed off. The single most valuable artefact of the entire day." },
+
+  { num:"11", title:"Photographer or videographer onsite", cat:"oneoff", pri:"nice",
+    price:"A$800 to A$2,000 add-on",
+    desc:"Half-day professional shoot during the workshop. Headshots, candid action shots, short testimonial interviews, B-roll for both your marketing and theirs.",
+    why:"Mutual content asset. They use it on their careers page, you use it for case studies. The marginal cost of having the content is far less than producing it later.",
+    deliv:"40-60 finished photos, 2-3 minute hype reel, 3-5 short testimonial clips. Co-owned." },
+
+  { num:"12", title:"Anonymous Q&A and idea board", cat:"free", pri:"should",
+    price:"Free", priceSub:"Slido or Skool thread",
+    desc:"Live Slido or pinned Skool thread for the day. Questions people will not raise out loud, plus a running list of workflow ideas the room surfaces.",
+    why:"The best questions in any workshop never get asked. This surfaces them and gives quieter attendees a voice.",
+    deliv:"Captured Q&A list becomes the seed for the post-workshop FAQ in Skool. Workflow ideas feed the next custom skill backlog." },
+
+  { num:"13", title:"Office Hours lunch break", cat:"free", pri:"should",
+    price:"Free", priceSub:"included",
+    desc:"Facilitators do not disappear at lunch. They sit at an open table. Anyone can drop in with a private question or a specific workflow.",
+    why:"This is where champions self-identify and where the meaningful upsell conversations happen. Most agencies hide at lunch and miss every signal.",
+    deliv:"Soft sales conversations, deeper trust, often a same-day verbal commitment to an add-on." },
+
+  { num:"14", title:"Live gamified leaderboard", cat:"free", pri:"nice",
+    price:"Free", priceSub:"Mentimeter or Kahoot",
+    desc:"Optional points-based engagement layer throughout the day: best prompt, fastest skill build, most creative use case. Small prizes at the end.",
+    why:"Salespeople especially respond to competition. Even quiet teams light up. Used sparingly it adds energy; overused it feels gimmicky.",
+    deliv:"Leaderboard projected on screen. Tiny prizes (Anthropic stickers, books, gift cards) work as well as expensive ones." },
+];
+
+// ───────────── AFTERCARE IDEAS ─────────────
+const AFTER_IDEAS = [
+  { num:"01", title:"Same-day personalised follow-up email", cat:"free", pri:"must",
+    price:"Free", priceSub:"included",
+    desc:"Sent within 4 hours of workshop close. Personalised by name. Contains the skills each attendee built, photos from the day, Skool access link, and one specific next step for them.",
+    why:"The 24-hour window after a workshop is where motivation peaks. Capture it or lose it. A generic 'thanks for coming' email is a missed opportunity.",
+    deliv:"Templated but personalised. Set up once with mail merge or Skool automation, runs forever." },
+
+  { num:"02", title:"Quick-wins week-1 checklist", cat:"free", pri:"must",
+    price:"Free", priceSub:"included",
+    desc:"5 small things every attendee should do in their first week to lock in the learning. Built as a Skool gamified checklist with badges for each completion.",
+    why:"Adult learning theory: spaced repetition matters more than density. A 5-item checklist drives 80 percent of the behaviour change.",
+    deliv:"Skool checklist module + a printed wallet card if you have done the welcome pack." },
+
+  { num:"03", title:"14-day cohort check-in call", cat:"free", pri:"should",
+    price:"Free", priceSub:"included",
+    desc:"30-minute group call with the cohort 2 weeks post-workshop. Troubleshoot what is not landing, capture wins, identify the next thing to teach.",
+    why:"This is your most valuable feedback loop. You learn what your workshop is actually delivering and what to refine for the next client.",
+    deliv:"Captured pattern of recurring questions feeds into Skool FAQ updates and your next workshop revision." },
+
+  { num:"04", title:"30-day cohort office hours", cat:"free", pri:"should",
+    price:"Free", priceSub:"included",
+    desc:"Weekly 60-minute drop-in call for the first month. Anyone from the company can attend. No agenda, pure Q&A and live problem solving.",
+    why:"Removes the biggest friction in adoption: getting unstuck on a real task. Also creates 4 more touchpoints for upsell signals.",
+    deliv:"Recorded sessions become Skool content. Tag each session by the workflow discussed for easy retrieval." },
+
+  { num:"05", title:"90-day workflow audit", cat:"oneoff", pri:"must",
+    price:"A$1,500 to A$3,000",
+    desc:"Return visit (onsite or remote) 90 days post-workshop. Audit which workflows have actually been adopted, what is stuck, and add 2-3 new skills to address gaps.",
+    why:"This is the single most defensible upsell in the model. Every client wants to know 'are we using this well?' and you are the only one qualified to tell them.",
+    deliv:"Adoption report with KPIs, list of 2-3 new skills built on the spot, recommended next-quarter focus." },
+
+  { num:"06", title:"Quarterly Business Review (QBR)", cat:"recurring", pri:"must",
+    price:"A$2,000 per quarter",
+    desc:"4 visits per year. Each one: adoption metrics, new skill recommendations, leadership briefing on new AI capabilities, refresh of the 90-day roadmap.",
+    why:"The cleanest recurring revenue layer you can build. Once a CFO is paying you A$8k/yr for QBRs, you have a defensible relationship that funds everything else.",
+    deliv:"Quarterly report, refreshed roadmap, 2-3 new skills per quarter, executive briefing." },
+
+  { num:"07", title:"On-demand skill creation retainer", cat:"recurring", pri:"should",
+    price:"A$500 to A$1,500 per month",
+    desc:"Clients submit skill requests via Slack, email, or a portal form. You build 2-5 per month, depending on tier. Each skill is delivered with a Loom walkthrough.",
+    why:"Most adoption stalls because staff cannot write skills themselves. This removes the bottleneck and gives you a high-margin recurring product.",
+    deliv:"Slack channel or portal. Monthly summary of skills built. Annual library audit included." },
+
+  { num:"08", title:"Internal Champion certification (3-month mentorship)", cat:"oneoff", pri:"must",
+    price:"A$2,500 to A$4,500 per champion",
+    desc:"3-month program for 1-2 designated internal champions. Weekly 30-min coaching, monthly skill-build sessions, capstone where they run a lunch-and-learn for their team.",
+    why:"Companies that produce internal champions have 5x the adoption rate. This is also a high-margin program because you can run several in parallel.",
+    deliv:"Certified Champion badge, capstone training delivered to their team, lifetime alumni Skool access." },
+
+  { num:"09", title:"Annual refresher workshop", cat:"recurring", pri:"should",
+    price:"A$2,000 to A$4,500 per year",
+    desc:"Half the original price. New AI tools, new Claude capabilities, new skills, refreshed AI policy. Counts as the renewal moment for the relationship.",
+    why:"The single best renewal anchor. Pre-book it at workshop close: 'we will see you back in 12 months for the upgrade day.' Calendar-blocks the renewal.",
+    deliv:"Half-day refresher with the same cohort, plus new joiners. Updated workbook." },
+
+  { num:"10", title:"Beta access program for past clients", cat:"free", pri:"nice",
+    price:"Free", priceSub:"loyalty layer",
+    desc:"Past workshop clients get early access to new skills, tools, and frameworks you build. Quarterly drops of new content into their Skool.",
+    why:"Free, but creates the kind of stickiness that retains clients without any sales effort. Also tests new content with friendly audiences.",
+    deliv:"Quarterly Skool drop. Optional feedback survey. Builds your case study pipeline." },
+
+  { num:"11", title:"Curated company newsletter", cat:"recurring", pri:"nice",
+    price:"A$600 to A$1,200 per month",
+    desc:"White-glove weekly or fortnightly AI newsletter, written by you, sent to the client's entire staff. Curated for their industry and stage.",
+    why:"Premium offer for clients who want to look like AI leaders internally. Low effort once you have your industry research routine running.",
+    deliv:"Newsletter sent on their letterhead, signed off by their leadership. They get the credit, you get the retainer." },
+
+  { num:"12", title:"AI Use Case Library (in Skool)", cat:"free", pri:"should",
+    price:"Free", priceSub:"compounding asset",
+    desc:"Slowly built library of 'Company X used Claude for Y' stories. Anonymised by default, named if the client agrees. Searchable by industry and role.",
+    why:"The longer this exists, the more valuable Skool becomes. It also doubles as your sales collateral and credibility for new pitches.",
+    deliv:"Skool resource section, structured taxonomy by industry and role. 2-4 new entries per month." },
+
+  { num:"13", title:"Mastermind group for past clients", cat:"recurring", pri:"nice",
+    price:"A$300 to A$600 per month per seat",
+    desc:"Peer-to-peer group of past workshop clients from non-competing industries. Monthly virtual, quarterly in-person. You facilitate, they share.",
+    why:"Sells itself once 10 to 15 past clients exist. The peer relationships create stickiness you do not need to maintain.",
+    deliv:"Monthly call + quarterly in-person day. Pricing per seat or per company." },
+
+  { num:"14", title:"Annual AI Summit", cat:"recurring", pri:"nice",
+    price:"A$500 per seat or A$2,000 per team",
+    desc:"Your own one-day conference. Past clients return, new prospects attend, you and Jordan headline, plus 2-3 guest speakers. Sells upgrades to retainers.",
+    why:"The annual moment that frames your year. Hard to launch but generates a year of leads and renewals in one day. Build to it by year 2 or 3.",
+    deliv:"Full-day conference, sponsorships from tool vendors, recorded content for Skool." },
+];
+
+// ───────────── ENTERPRISE IDEAS ─────────────
+const ENTERPRISE_IDEAS = [
+  { num:"01", title:"Custom AI Assistant build", cat:"enterprise", pri:"must",
+    price:"A$5,000 to A$25,000",
+    desc:"Bespoke internal Claude assistant: company-specific knowledge base, custom skills, brand voice, role-aware prompts. Deployed via Claude Projects or Cowork with connectors.",
+    why:"The natural upsell to any company that finishes the workshop and asks 'can we make this just for us?' Highest margin product in the stack.",
+    deliv:"Deployed assistant, training materials, 30-day adoption support. Maintenance retainer optional but recommended." },
+
+  { num:"02", title:"Voice Agent build (Retell or ElevenLabs)", cat:"enterprise", pri:"should",
+    price:"A$3,000 to A$15,000",
+    desc:"Custom inbound or outbound voice agent. Receptionist, sales qualifier, appointment booker, customer support tier 1. Integrated with their CRM and calendar.",
+    why:"Strong fit for any service business with phone volume. Tangible, measurable ROI (calls handled, bookings made) so it sells itself.",
+    deliv:"Deployed agent, call analytics dashboard, escalation flow. Monthly tuning retainer optional." },
+
+  { num:"03", title:"MCP server build (for technical clients)", cat:"enterprise", pri:"nice",
+    price:"A$5,000 to A$20,000",
+    desc:"Custom MCP server connecting Claude to their internal systems: proprietary database, internal API, line-of-business app. Future-proofs their AI investment.",
+    why:"Higher technical bar so smaller market, but the clients who need it pay well and stay long. Also showcases your technical depth to dev-heavy buyers.",
+    deliv:"Deployed MCP server, documentation, optional self-host runbook." },
+
+  { num:"04", title:"AI Governance & Policy package", cat:"product", pri:"must",
+    price:"A$2,500 to A$6,000",
+    desc:"Comprehensive AI policy, risk framework, vendor disclosure register, training compliance documentation, board reporting template.",
+    why:"Every company asks for this within 60 days. Productise it once and sell repeatedly. Especially strong for regulated industries (legal, finance, healthcare).",
+    deliv:"Policy doc, risk matrix, vendor register, board pack. Optional annual review at A$1,500." },
+
+  { num:"05", title:"Process Automation sprint (RALF loop)", cat:"enterprise", pri:"should",
+    price:"A$5,000 to A$15,000 per workflow",
+    desc:"Applied RALF loop on one high-value workflow: research, automate, learn, feedback. 4-6 weeks of embedded work to fully automate one repetitive business process.",
+    why:"Shows tangible time saved (e.g., 'we automated 18 hours/week of proposal drafting'). Best ROI story you can tell at a sales meeting.",
+    deliv:"Automated workflow, documentation, internal champion trained to maintain it." },
+
+  { num:"06", title:"Build-with-You sprint (2-week embed)", cat:"enterprise", pri:"must",
+    price:"A$12,000 to A$25,000",
+    desc:"Two weeks of you and Jordan embedded with the client team (onsite or remote). Goal: ship 5-10 skills, 2-3 automations, and run internal change management.",
+    why:"This is the natural high-ticket upgrade from a workshop. Productise the playbook once and the next 10 sprints get easier and more profitable.",
+    deliv:"Documented sprint output, skill library, change management report, public case study (with permission)." },
+
+  { num:"07", title:"AI Tool Stack Audit", cat:"product", pri:"should",
+    price:"A$2,500 to A$5,000",
+    desc:"Independent review of every AI tool the company currently uses (or is considering). Recommendations: keep, drop, integrate, replace. Vendor-neutral.",
+    why:"Companies are drowning in AI tool sprawl. A vendor-neutral audit is rare and trusted. Positions you as the strategic advisor, not just the trainer.",
+    deliv:"Audit report, scored tool matrix, recommended stack, transition roadmap." },
+
+  { num:"08", title:"Industry-specific playbook (productised)", cat:"product", pri:"should",
+    price:"A$1,500 to A$3,000 per playbook",
+    desc:"Complete playbook for one industry: 20-30 specific skills, sample workflows, AI policy template, top use cases. Sold standalone or bundled with workshop.",
+    why:"Once built for one client, it sells repeatedly to every other client in that industry. Compounds your IP. Start with the industries you already serve.",
+    deliv:"Branded playbook PDF, accompanying skill files, video walkthroughs. Update annually." },
+
+  { num:"09", title:"White-label workshop license", cat:"enterprise", pri:"nice",
+    price:"A$15,000 to A$50,000",
+    desc:"License your full curriculum, skill packs, and Skool content to a partner consultancy who wants to teach AI to their clients. Annual fee + per-workshop royalty.",
+    why:"Scales beyond what you and Jordan can deliver in person. Best for year 2+ when the curriculum is fully proven and reusable.",
+    deliv:"Licensed materials, trainer certification, ongoing content updates, partner dashboard." },
+
+  { num:"10", title:"Train-the-Trainer certification", cat:"product", pri:"nice",
+    price:"A$3,500 per trainer",
+    desc:"2-day intensive that certifies external consultants or internal L&D teams to deliver your workshop curriculum under license.",
+    why:"Creates a delivery layer that scales without you. Also a useful sales tool: certified delivery partners refer clients to you for high-end services.",
+    deliv:"Trainer certification, branded materials, ongoing curriculum updates, alumni Skool tier." },
+];
+
+// ───────────── FUNNEL & COMMUNITY IDEAS ─────────────
+const FUNNEL_IDEAS = [
+  { num:"01", title:"Free monthly public webinar", cat:"funnel", pri:"must",
+    price:"Free", priceSub:"60 min, monthly cadence",
+    desc:"One topic per month: 'Why your team isn't using AI yet,' 'The 5 workflows every accountant should automate,' etc. Live + recording. Calendar invite via email opt-in.",
+    why:"The single most reliable top-of-funnel for B2B service businesses. Recordings become Skool content. Live attendees become workshop leads.",
+    deliv:"Recorded library, email list growth, 3-5 qualified workshop conversations per webinar." },
+
+  { num:"02", title:"Free AI Readiness Quiz", cat:"funnel", pri:"must",
+    price:"Free", priceSub:"lead magnet",
+    desc:"Public Typeform or custom-built. 10 questions. Score from 0-100 with a tier (Beginner / Emerging / Competent / Leader). Email-gated PDF with recommendations.",
+    why:"Compound lead generation. Costs nothing to maintain, runs forever, and the score gives every prospect a reason to engage with you.",
+    deliv:"Captured leads with self-segmented AI maturity scores. Drip-fed via email into webinar invites and workshop pitches." },
+
+  { num:"03", title:"Free starter skill pack download", cat:"funnel", pri:"should",
+    price:"Free", priceSub:"email opt-in",
+    desc:"3 generic skills (meeting notes, email drafting, document summarisation) gated behind an email opt-in. Branded with your logo. Includes a Loom walkthrough.",
+    why:"Low-commitment first taste. Most leads will not buy until they have actually used a skill. This removes the entry friction.",
+    deliv:"Downloadable .md files, instructional video, email sequence introducing your workshop." },
+
+  { num:"04", title:"Weekly LinkedIn carousels & newsletter", cat:"funnel", pri:"should",
+    price:"Time investment", priceSub:"compounds over 6-12 months",
+    desc:"One LinkedIn carousel per week + one email newsletter to your list. Topics: client stories, prompt patterns, AI news, behind-the-scenes of the business.",
+    why:"In year one this feels like shouting into the void. By year two it is the reason inbound leads find you. Start it now, even before you have an audience.",
+    deliv:"Content library, growing email list, gradual inbound lead flow." },
+
+  { num:"05", title:"Referral commission program for past clients", cat:"funnel", pri:"must",
+    price:"10 percent of referred workshop",
+    desc:"Past clients who refer a new workshop client get 10 percent of the workshop fee, paid as cash or as Skool credits. Communicated at the 30-day follow-up.",
+    why:"Cheapest CAC available. A workshop you would have run anyway costs you 10 percent and gains you a warm intro with social proof attached.",
+    deliv:"Simple referral tracking. Pay out promptly to reinforce the loop." },
+
+  { num:"06", title:"Industry speaking circuit", cat:"funnel", pri:"should",
+    price:"Time investment · sometimes paid",
+    desc:"Speak at industry conferences (accounting, legal, real estate, surveying, etc.). Title: 'AI for [Industry]: what to do this quarter.' Recording becomes a Skool asset.",
+    why:"A single conference talk in front of the right audience can fill 2-3 months of workshop slots. Plus the recording compounds for years.",
+    deliv:"Recorded talk, captured leads, optional sponsored speaker fee, industry credibility." },
+
+  { num:"07", title:"Podcast: AI in Australian business", cat:"funnel", pri:"nice",
+    price:"Time investment · ~6 month runway",
+    desc:"Weekly or fortnightly. Interview past clients, fellow consultants, AI builders. Become the go-to voice for AI adoption in Aussie SMEs.",
+    why:"Slow burn but the most defensible long-term marketing asset. Year 1 is small. Year 3 it is the reason high-trust clients reach you.",
+    deliv:"Podcast library, guest network, case study pipeline, evergreen authority." },
+
+  { num:"08", title:"Annual 'State of AI in Australian SMEs' report", cat:"funnel", pri:"nice",
+    price:"Time investment", priceSub:"PR moment",
+    desc:"Once a year, survey your network and synthesise the findings into a public report. Distributed via PR, LinkedIn, industry publications.",
+    why:"Free media coverage and significant authority. Even a small dataset (200-300 responses) is enough if the framing is sharp.",
+    deliv:"Report PDF, press release, LinkedIn campaign, follow-on workshop leads from coverage." },
+
+  { num:"09", title:"Case study library on your website", cat:"funnel", pri:"must",
+    price:"Time investment", priceSub:"compounding asset",
+    desc:"3-5 paragraph case studies per client (with permission). Hero number ('saved 18 hours/week'), workflow, screenshots, quote. New entry per client where possible.",
+    why:"The single most important sales asset for B2B services. Without case studies you are selling on faith. With them, prospects sell themselves.",
+    deliv:"Web page per client, social-friendly card, sales deck slide. Update quarterly." },
+
+  { num:"10", title:"Skool community public tier", cat:"funnel", pri:"should",
+    price:"Free entry tier",
+    desc:"Free Skool community tier with public weekly tips, monthly live call, and access to a small subset of skills. Paid tier (workshop alumni) sits on top.",
+    why:"Bait the funnel. Free tier brings in curious individuals. They become workshop leads when their employer asks 'who teaches this stuff?'",
+    deliv:"Free Skool tier, lead capture, conversion funnel into paid workshops." },
+
+  { num:"11", title:"Strategic partnerships with adjacent agencies", cat:"funnel", pri:"should",
+    price:"Revenue share or referral",
+    desc:"Partner with web agencies, IT MSPs, accounting firms, business coaches. They refer AI work to you; you refer their work back. Formal commission or informal trade.",
+    why:"Most of these agencies are getting asked about AI and have no answer. You become their AI partner. Easiest mid-funnel lead source available.",
+    deliv:"3-5 active referral partners. Joint marketing where it makes sense." },
+];
+
+// ───────────── REVENUE LADDER ─────────────
+const LADDER = [
+  { tier:1, tierLabel:"Discover", name:"Free lead magnets, webinar, quiz, podcast",
+    desc:"Top of funnel. They find you, sample your thinking, opt in.",
+    price:"Free", priceSub:"CAC layer" },
+  { tier:2, tierLabel:"Sample",   name:"Free starter skill pack, Skool free tier",
+    desc:"Low commitment, first hands-on taste of your product.",
+    price:"Free", priceSub:"qualification" },
+  { tier:3, tierLabel:"Workshop", name:"Half-day · Two-thirds · Full-day workshop",
+    desc:"Your core acquisition product. Half-day to full-day formats.",
+    price:"A$3k - A$7.5k", priceSub:"one-off" },
+  { tier:4, tierLabel:"Tools",    name:"Skill packs, custom skills, AI policy, workbooks",
+    desc:"Productised add-ons sold at quote time or in the follow-up email.",
+    price:"A$400 - A$1.5k", priceSub:"one-off" },
+  { tier:5, tierLabel:"Retainer", name:"QBR · Skill creation · Champion mentorship",
+    desc:"The recurring layer. Mid-ticket, the cash flow engine of the business.",
+    price:"A$500 - A$2k / mo", priceSub:"recurring" },
+  { tier:6, tierLabel:"Enterprise", name:"Custom AI Assistant · Voice agent · Build-with-You sprint",
+    desc:"High-ticket bespoke engagements. A handful of these match dozens of workshops.",
+    price:"A$5k - A$50k", priceSub:"enterprise" },
+  { tier:7, tierLabel:"Community", name:"Skool · Mastermind · Annual Summit",
+    desc:"Ongoing relationship layer. Cheap to maintain, high retention.",
+    price:"A$185/user/yr - A$600/seat/mo", priceSub:"compounding" },
+];
+
+// ───────────── RENDER ─────────────
+function buildIdeaCard(idea, trackColor, idx) {
+  const cat = CATEGORY_CHIPS[idea.cat] || { cls:"chip-nice", label:idea.cat };
+  const pri = PRIORITY_CHIPS[idea.pri] || { cls:"chip-nice", label:idea.pri };
+  const subPrice = idea.priceSub ? `<div class="idea-price-sub">${idea.priceSub}</div>` : "";
+
+  return `<div class="idea-card" id="${idx}-${idea.num}">
+    <div class="idea-header" onclick="toggleIdea('${idx}-${idea.num}')">
+      <div class="idea-badge" style="background:${trackColor};">${idea.num}</div>
+      <div class="idea-body">
+        <div class="idea-title-row">
+          <span class="idea-title">${idea.title}</span>
+          <span class="chip ${cat.cls}">${cat.label}</span>
+          <span class="chip ${pri.cls}">${pri.label}</span>
+        </div>
+      </div>
+      <div class="idea-meta">
+        <div class="idea-price">${idea.price}</div>
+        ${subPrice}
+      </div>
+      <div class="idea-chevron">▾</div>
+    </div>
+    <div class="idea-content">
+      <p class="idea-description">${idea.desc}</p>
+      <div class="idea-why"><strong>Why it works:</strong> ${idea.why}</div>
+      <div class="idea-deliv"><strong>What you deliver:</strong> ${idea.deliv}</div>
+    </div>
+  </div>`;
+}
+
+document.getElementById("pre-cards").innerHTML =
+  PRE_IDEAS.map(i => buildIdeaCard(i, "#1E40AF", "pre")).join("");
+document.getElementById("during-cards").innerHTML =
+  DURING_IDEAS.map(i => buildIdeaCard(i, "#C2410C", "during")).join("");
+document.getElementById("after-cards").innerHTML =
+  AFTER_IDEAS.map(i => buildIdeaCard(i, "#0F766E", "after")).join("");
+document.getElementById("enterprise-cards").innerHTML =
+  ENTERPRISE_IDEAS.map(i => buildIdeaCard(i, "#3730A3", "ent")).join("");
+document.getElementById("funnel-cards").innerHTML =
+  FUNNEL_IDEAS.map(i => buildIdeaCard(i, "#BE185D", "fun")).join("");
+
+document.getElementById("ladder-rows").innerHTML = LADDER.map((row, i) => {
+  return `<div class="ladder-row">
+    <div class="ladder-tier ladder-tier-${Math.min(row.tier, 5)}">Tier ${row.tier}</div>
+    <div class="ladder-body">
+      <div class="ladder-name">${row.tierLabel} · ${row.name}</div>
+      <div class="ladder-desc">${row.desc}</div>
+    </div>
+    <div>
+      <div class="ladder-price">${row.price}</div>
+      <div class="ladder-price-sub" style="text-align:right;">${row.priceSub}</div>
+    </div>
+  </div>`;
+}).join("");
+
+function toggleIdea(id) {
+  const card = document.getElementById(id);
+  card.classList.toggle("open");
+}
+
+// ───────────── SKILL LIBRARY ─────────────
+const GENERIC_PACK = {
+  num: "G", name: "Generic Skill Pack", price: "A$400", color: "#7C3AED", fill: "#EDE9FE",
+  count: 6,
+  desc: "Six role-agnostic skills every business needs from day one. Bundled free with full-day workshops.",
+  skills: [
+    { name: "Meeting Notes Formatter", desc: "Raw notes or transcript becomes a structured summary with decisions, action items, and owners." },
+    { name: "Email Drafter (3-tone)", desc: "Formal, friendly, or follow-up emails written to match the recipient and context." },
+    { name: "Document Summariser", desc: "Long document becomes a one-page exec summary with the key points and recommendations." },
+    { name: "Action Item Extractor", desc: "Pulls decisions, tasks, owners, and deadlines from any meeting transcript or thread." },
+    { name: "SOP Builder", desc: "Spoken description of how you do something becomes a clean Standard Operating Procedure." },
+    { name: "Decision Matrix", desc: "Structures trade-offs across criteria and recommends a path with reasoning." },
+  ],
+};
+
+const ROLE_PACKS = [
+  { num:"R1", name:"Sales Pack", price:"A$550", color:"#1E40AF", fill:"#DBEAFE",
+    desc:"Built for BDRs, AEs, and sales-led founders. Removes drafting time from every stage of the pipeline.",
+    skills:[
+      { name:"Cold Outreach Email", desc:"First-touch email with a hook, value statement, and clear CTA matched to the prospect." },
+      { name:"Discovery Call Notes Structurer", desc:"Raw call notes become a BANT or MEDDIC structured summary ready for the CRM." },
+      { name:"Proposal Builder", desc:"Requirements brief becomes a structured proposal draft with scope, pricing, and timeline." },
+      { name:"Sales Follow-Up Sequence", desc:"Generates a 3-5 step follow-up email series with escalating specificity." },
+      { name:"Objection Handler", desc:"Common objection becomes 2-3 suggested responses with framing notes." },
+      { name:"LinkedIn Outreach Drafter", desc:"Personalised connection requests and follow-up DMs that do not feel automated." },
+      { name:"Win/Loss Analyser", desc:"Closed deal information becomes a structured win or loss reason with lessons captured." },
+      { name:"Battle Card Generator", desc:"Competitor name becomes a one-page battle card with strengths, weaknesses, and talking points." },
+    ],
+  },
+  { num:"R2", name:"Marketing Pack", price:"A$550", color:"#1E40AF", fill:"#DBEAFE",
+    desc:"For content teams and solo marketers. Covers the content factory from idea to distribution.",
+    skills:[
+      { name:"Blog Post Drafter", desc:"Topic and outline become an SEO-friendly first draft in your brand voice." },
+      { name:"LinkedIn Carousel Builder", desc:"Topic becomes an 8-10 slide carousel structure with hook, body, and CTA copy." },
+      { name:"Email Newsletter Writer", desc:"Content brief becomes a complete newsletter with three subject line variants." },
+      { name:"Ad Copy Generator", desc:"Product plus audience becomes ready-to-test headlines and bodies for Meta, Google, or LinkedIn." },
+      { name:"Brand Voice Checker", desc:"Draft content is audited against your brand voice guide with suggested edits." },
+      { name:"Case Study Writer", desc:"Client info plus result becomes a structured case study following a hero-problem-solution arc." },
+      { name:"Content Repurposer", desc:"Long-form piece becomes a week of social posts, an email, and a short-form video outline." },
+      { name:"Press Release Drafter", desc:"News plus context becomes an AP-style release with quote placeholders and boilerplate." },
+    ],
+  },
+  { num:"R3", name:"HR & People Pack", price:"A$550", color:"#1E40AF", fill:"#DBEAFE",
+    desc:"For HR managers, people leads, and founders running people ops themselves.",
+    skills:[
+      { name:"Job Description Writer", desc:"Role brief becomes a JD with responsibilities, requirements, and a strong EVP." },
+      { name:"Interview Question Generator", desc:"Role plus selection criteria becomes a tailored bank of behavioural and technical questions." },
+      { name:"Onboarding Plan Builder", desc:"New role becomes a 30/60/90-day onboarding plan with goals and check-ins." },
+      { name:"Performance Review Drafter", desc:"Manager notes become a structured performance review document with examples." },
+      { name:"1:1 Meeting Preparer", desc:"Last week's notes become a fresh 1:1 agenda with check-in questions tailored to the report." },
+      { name:"Feedback Generator (SBI)", desc:"Situation becomes a feedback script using the Situation-Behaviour-Impact model." },
+      { name:"Internal Comms Drafter", desc:"Announcement becomes a polished internal email or all-hands message." },
+    ],
+  },
+  { num:"R4", name:"Finance Pack", price:"A$550", color:"#1E40AF", fill:"#DBEAFE",
+    desc:"For finance teams, bookkeepers, and CFO-as-a-service operators.",
+    skills:[
+      { name:"Invoice & Debtor Follow-Up", desc:"Overdue invoice becomes an escalating series of polite-to-firm chase emails." },
+      { name:"Expense Categoriser", desc:"Receipts or transactions become categorised entries with suggested GL codes." },
+      { name:"Budget Variance Explainer", desc:"Variance data becomes a board-pack-ready narrative with reasoning." },
+      { name:"Financial Report Summariser", desc:"Long financial statements become a one-page exec summary with traffic-light status." },
+      { name:"Cash Flow Narrative", desc:"Cash flow figures become a commentary suitable for board reporting." },
+      { name:"Tax Document Checklist", desc:"Entity type becomes an ATO-aligned checklist of documents required at year-end." },
+      { name:"Client Finance Newsletter", desc:"Current tax and finance news becomes a branded client newsletter draft." },
+    ],
+  },
+  { num:"R5", name:"Operations Pack", price:"A$550", color:"#1E40AF", fill:"#DBEAFE",
+    desc:"For ops managers, COOs, and admin leads who run the engine room.",
+    skills:[
+      { name:"SOP Builder Plus", desc:"Workflow description becomes a fully documented SOP with checklists and exception paths." },
+      { name:"Vendor Email Responder", desc:"Vendor query becomes a response that stays aligned with your procurement policy." },
+      { name:"Office Policy Drafter", desc:"Policy topic becomes a first-draft policy document ready for legal review." },
+      { name:"Procurement Request Writer", desc:"Need becomes a structured procurement request with business case and budget impact." },
+      { name:"Process Map Generator", desc:"Workflow text becomes a numbered process with decision points and a mermaid-style diagram." },
+      { name:"Workflow Documenter", desc:"Meeting transcript becomes a documented process with owners and SLAs." },
+      { name:"Operational Status Update", desc:"Daily or weekly operational data becomes a structured status update for leadership." },
+    ],
+  },
+  { num:"R6", name:"Project Management Pack", price:"A$550", color:"#1E40AF", fill:"#DBEAFE",
+    desc:"For PMs, scrum masters, and delivery leads working across multiple workstreams.",
+    skills:[
+      { name:"Project Brief Writer", desc:"Concept becomes a full brief with scope, timeline, stakeholders, and success metrics." },
+      { name:"Status Report Builder", desc:"Sprint or week data becomes a traffic-light status update with risks called out." },
+      { name:"Stakeholder Comms Generator", desc:"Milestone becomes a tailored update written for each stakeholder's level of detail." },
+      { name:"Risk Register Populator", desc:"Project context becomes a populated risk register with impact, likelihood, and mitigation." },
+      { name:"RAID Log Maintainer", desc:"Meeting notes become categorised RAID log entries (Risks, Assumptions, Issues, Dependencies)." },
+      { name:"Sprint Retro Facilitator", desc:"Sprint data becomes a structured retrospective with prompts for what worked and what did not." },
+      { name:"Meeting Agenda Generator", desc:"Purpose becomes a structured agenda with timing, owners, and pre-reads." },
+    ],
+  },
+  { num:"R7", name:"Customer Success Pack", price:"A$550", color:"#1E40AF", fill:"#DBEAFE",
+    desc:"For CS managers, account managers, and support leads driving retention and expansion.",
+    skills:[
+      { name:"Onboarding Email Sequence", desc:"Customer type becomes a 5-email welcome sequence with value milestones." },
+      { name:"Renewal Conversation Prep", desc:"Account data becomes a one-page prep doc with talking points and risk flags." },
+      { name:"Churn Risk Analyser", desc:"Usage signals become a churn risk score with recommended intervention." },
+      { name:"Support Macro Library", desc:"Common issue becomes a polished response template ready for the macro library." },
+      { name:"Knowledge Base Article Writer", desc:"Issue becomes a KB article with problem, solution, and FAQ section." },
+      { name:"Customer Feedback Summariser", desc:"Survey responses become a themed summary with prioritised recommendations." },
+      { name:"QBR Content Builder", desc:"Account data becomes a Quarterly Business Review deck outline ready to populate." },
+    ],
+  },
+  { num:"R8", name:"Executive & Leadership Pack", price:"A$550", color:"#1E40AF", fill:"#DBEAFE",
+    desc:"For CEOs, COOs, and senior leaders who write the most consequential documents in the business.",
+    skills:[
+      { name:"Board Paper Drafter", desc:"Context becomes a board paper with exec summary, options analysis, and recommendation." },
+      { name:"Strategic Memo Writer", desc:"Topic becomes an exec-level memo using a clear strategic framework (5 forces, ICE, etc.)." },
+      { name:"Investor Update Writer", desc:"Quarter data becomes a tight, honest investor update email with metrics and asks." },
+      { name:"KPI Dashboard Interpreter", desc:"Numbers become a narrative interpretation for the team or board." },
+      { name:"Change Management Messaging", desc:"Change becomes a comms plan with key messages, FAQ, and rollout timeline." },
+      { name:"Town Hall Script", desc:"Quarter information becomes an all-hands script with talking points and Q&A prep." },
+      { name:"Crisis Response Drafter", desc:"Incident becomes a measured external comms response with internal alignment notes." },
+    ],
+  },
+];
+
+const INDUSTRY_PACKS = [
+  { num:"I1", name:"Legal Pack", price:"A$1,200", color:"#C2410C", fill:"#FFEDD5",
+    desc:"For law firms (small to mid). Drafted with paralegal-level usefulness, supervised by a solicitor.",
+    skills:[
+      { name:"Letter of Advice Drafter", desc:"Client facts plus issue become a draft letter of advice in plain English." },
+      { name:"File Note Maker", desc:"Conversation notes become a structured file note ready for the matter file." },
+      { name:"Disclosure List Builder", desc:"Document set becomes a structured disclosure list with privilege flags." },
+      { name:"Costs Disclosure Letter", desc:"Matter information becomes a compliant costs disclosure letter." },
+      { name:"Brief to Counsel Preparer", desc:"Matter context becomes a structured brief with chronology, issues, and questions." },
+      { name:"Court Chronology Builder", desc:"Documents and events become a clean court-ready chronology." },
+      { name:"Legal Research Summariser", desc:"Cases or legislation become a summary of relevant principles for the matter at hand." },
+      { name:"Contract Clause Explainer", desc:"Specific clause becomes a plain-English explanation with risk flags for the client." },
+      { name:"Settlement Letter Drafter", desc:"Negotiation context becomes a structured settlement offer letter." },
+      { name:"Client Update Writer", desc:"Matter progress becomes a clear client update without legalese." },
+    ],
+  },
+  { num:"I2", name:"Accounting & Bookkeeping Pack", price:"A$1,200", color:"#C2410C", fill:"#FFEDD5",
+    desc:"For accounting practices serving SME clients. Saves time on the high-volume repetitive correspondence.",
+    skills:[
+      { name:"BAS Preparation Checklist", desc:"Client info becomes a BAS preparation checklist with the documents and reconciliations required." },
+      { name:"Client Query Responder", desc:"Common client query becomes a structured response with relevant ATO references." },
+      { name:"Workpaper Note Writer", desc:"Audit or compilation note becomes a clear workpaper-quality note." },
+      { name:"Tax Planning Summary", desc:"Client position becomes a tax planning summary with prioritised actions before year end." },
+      { name:"Audit Findings Explainer", desc:"Finding becomes a client-friendly explanation of the issue, risk, and remediation." },
+      { name:"Cash Flow Forecast Narrative", desc:"Cash flow projection becomes a narrative explaining assumptions and sensitivities." },
+      { name:"Year-End Client Letter", desc:"Year-end becomes a structured letter with required actions and deadlines." },
+      { name:"Engagement Letter Drafter", desc:"New client becomes a populated engagement letter ready for review." },
+      { name:"Bank Reconciliation Note", desc:"Reconciling items become a clear note explaining each adjustment for the file." },
+      { name:"Practice Newsletter", desc:"Current tax and accounting news becomes a branded practice newsletter draft." },
+    ],
+  },
+  { num:"I3", name:"Real Estate Pack", price:"A$1,200", color:"#C2410C", fill:"#FFEDD5",
+    desc:"For agencies and individual agents working through high-volume buyer, vendor, and listing comms.",
+    skills:[
+      { name:"Listing Description Writer", desc:"Property facts become a compelling listing description with hero features." },
+      { name:"Buyer Follow-Up Email", desc:"Open home attendance becomes a tailored follow-up email per buyer type." },
+      { name:"Vendor Update Drafter", desc:"Weekly campaign data becomes a vendor update with stats and recommended next steps." },
+      { name:"Property Comparison Report", desc:"Comparable sales data becomes a CMA-style report for vendor or buyer." },
+      { name:"Open Home Briefing Note", desc:"Property and campaign context becomes an agent briefing note for the open." },
+      { name:"Auction Script Preparer", desc:"Property and reserve context become an auctioneer script with calls and counters." },
+      { name:"Inspection Summary Writer", desc:"Inspection notes become a structured summary for the buyer or vendor." },
+      { name:"Vendor Advocacy Letter", desc:"Listing context becomes a vendor advocacy letter explaining strategy and recommendation." },
+      { name:"CMA Builder", desc:"Comparable sales become a Comparative Market Analysis with valuation reasoning." },
+      { name:"Settlement Confirmation Email", desc:"Settlement details become a clear confirmation email for the client." },
+    ],
+  },
+  { num:"I4", name:"Surveying & Construction Pack", price:"A$1,200", color:"#C2410C", fill:"#FFEDD5",
+    desc:"For surveyors, builders, and site managers. Built for technical correspondence and site reporting.",
+    skills:[
+      { name:"Site Visit Report Builder", desc:"Site notes become a structured visit report with observations, actions, and photo placeholders." },
+      { name:"Land Subdivision Note Writer", desc:"Subdivision context becomes a structured planning note for council submission." },
+      { name:"Construction RFI Drafter", desc:"Site query becomes a clean Request for Information ready to send to consultants." },
+      { name:"Variation Request Writer", desc:"Scope change becomes a structured variation request with cost and time impact." },
+      { name:"Defect Notice Generator", desc:"Defect observation becomes a formal defect notice with remediation timeline." },
+      { name:"Site Diary Entry", desc:"Day's activity becomes a compliant site diary entry with weather, crew, and progress." },
+      { name:"Survey Plan Summary", desc:"Plan information becomes a layperson-friendly summary for the client." },
+      { name:"Client Progress Update", desc:"Project milestone becomes a clear progress update with photos and next steps." },
+    ],
+  },
+  { num:"I5", name:"Healthcare & Allied Health Pack", price:"A$1,500", color:"#C2410C", fill:"#FFEDD5",
+    desc:"For clinics and allied health practices. Built with privacy guardrails baked into every skill.",
+    skills:[
+      { name:"Patient Communication (privacy-safe)", desc:"Communication need becomes a draft that never includes identifying clinical information." },
+      { name:"Treatment Plan Summary", desc:"Clinical notes become a patient-friendly summary of their treatment plan." },
+      { name:"Referral Letter Drafter", desc:"Referral context becomes a structured letter ready for clinician review." },
+      { name:"Insurance Correspondence", desc:"Claim or query becomes a clear letter to the insurer." },
+      { name:"Practice Newsletter", desc:"Practice update becomes a branded newsletter for the patient list." },
+      { name:"Discharge Summary Drafter", desc:"Episode notes become a structured discharge summary." },
+      { name:"Reminder & Recall Email", desc:"Recall type becomes a friendly, compliant reminder email." },
+      { name:"HR Briefing for Clinicians", desc:"Practice change becomes a briefing note for the clinical team." },
+    ],
+  },
+  { num:"I6", name:"Hospitality Pack", price:"A$1,000", color:"#C2410C", fill:"#FFEDD5",
+    desc:"For restaurants, cafes, venues, and accommodation. Handles the daily customer correspondence load.",
+    skills:[
+      { name:"Booking Response Email", desc:"Booking enquiry becomes a friendly, on-brand response with options." },
+      { name:"Review Response Generator", desc:"Review (positive or negative) becomes a measured, gracious response." },
+      { name:"Event Quote Builder", desc:"Event brief becomes a structured quote with package options and add-ons." },
+      { name:"Menu Description Writer", desc:"Dish list becomes evocative menu descriptions matching the brand's voice." },
+      { name:"Supplier Email Drafter", desc:"Supplier issue becomes a clear, professional email." },
+      { name:"Function Pack Builder", desc:"Venue and capacity become a function pack with pricing and inclusions." },
+      { name:"Roster Communication", desc:"Roster change becomes a clear team comm via email or SMS." },
+      { name:"Customer Recovery Letter", desc:"Complaint becomes a gracious recovery letter with goodwill gesture." },
+    ],
+  },
+  { num:"I7", name:"Insurance & Broking Pack", price:"A$1,200", color:"#C2410C", fill:"#FFEDD5",
+    desc:"For brokers and insurance advisers. Handles the technical correspondence around cover and claims.",
+    skills:[
+      { name:"Policy Summary Generator", desc:"Policy document becomes a one-page client-friendly summary." },
+      { name:"Claim Correspondence Drafter", desc:"Claim situation becomes structured correspondence with the insurer and the client." },
+      { name:"Renewal Review Prep", desc:"Client portfolio becomes a renewal review brief with recommended changes." },
+      { name:"Risk Assessment Narrative", desc:"Risk data becomes a clear narrative explaining exposures and mitigations." },
+      { name:"Cover Letter Drafter", desc:"Submission context becomes a structured cover letter to underwriters." },
+      { name:"SOA Preparation", desc:"Advice context becomes a Statement of Advice draft ready for compliance review." },
+      { name:"Client Education Email", desc:"Insurance concept becomes a plain-English explanation for clients." },
+      { name:"Underwriting Briefing", desc:"Risk profile becomes a briefing note for underwriters." },
+    ],
+  },
+  { num:"I8", name:"Trades & Services Pack", price:"A$1,000", color:"#C2410C", fill:"#FFEDD5",
+    desc:"For trades businesses (electricians, plumbers, builders, cleaners). Handles quoting and customer comms.",
+    skills:[
+      { name:"Quote Drafter", desc:"Scope of work becomes a clear, itemised quote with terms." },
+      { name:"Quote Follow-Up Writer", desc:"Outstanding quote becomes a polite follow-up sequence." },
+      { name:"Job Report Builder", desc:"Job completion notes become a structured report for the customer's records." },
+      { name:"Customer SMS Templates", desc:"Common scenarios become SMS-ready short messages (ETA, arrival, completion)." },
+      { name:"Variation Email Drafter", desc:"On-site change becomes a clear variation email with cost and time impact." },
+      { name:"Job Wrap-Up Letter", desc:"Completed job becomes a wrap-up letter with warranty and maintenance notes." },
+      { name:"Customer Review Request", desc:"Completed job becomes a personalised review request for Google or Facebook." },
+    ],
+  },
+  { num:"I9", name:"E-commerce & Retail Pack", price:"A$1,000", color:"#C2410C", fill:"#FFEDD5",
+    desc:"For online stores and retailers. Built for the high-volume customer touchpoints.",
+    skills:[
+      { name:"Product Description Writer", desc:"Product specs become evocative, SEO-friendly descriptions." },
+      { name:"Email Campaign Drafter", desc:"Promotion or launch becomes a campaign email with subject line variants." },
+      { name:"Review Responder", desc:"Customer review becomes a measured, brand-aligned response." },
+      { name:"Customer Service Macros", desc:"Common queries become a complete macro library for support." },
+      { name:"Returns Email Handler", desc:"Return request becomes a policy-aligned response email." },
+      { name:"Influencer Outreach", desc:"Influencer profile becomes a personalised outreach DM or email." },
+      { name:"Inventory Communication", desc:"Stock change becomes a customer-facing communication (backorder, restock)." },
+      { name:"Sale Announcement Drafter", desc:"Sale becomes a multi-channel announcement set (email, social, on-site)." },
+    ],
+  },
+  { num:"I10", name:"Education Pack", price:"A$1,000", color:"#C2410C", fill:"#FFEDD5",
+    desc:"For schools, tutors, and education providers. Saves teachers and admin staff hours per week.",
+    skills:[
+      { name:"Lesson Plan Generator", desc:"Topic plus year level becomes a structured lesson plan with objectives and activities." },
+      { name:"Parent Communication Drafter", desc:"Situation becomes a clear, professional parent email." },
+      { name:"Report Card Narrative Builder", desc:"Student data becomes a personalised report card narrative." },
+      { name:"Curriculum Mapping Note", desc:"Unit context becomes a curriculum-aligned mapping document." },
+      { name:"Student Feedback Generator", desc:"Assessment context becomes constructive student feedback." },
+      { name:"School Newsletter Drafter", desc:"Term updates become a structured school newsletter." },
+      { name:"Permission Letter Drafter", desc:"Excursion or activity becomes a compliant permission letter." },
+      { name:"Behaviour Incident Note", desc:"Incident becomes a structured note for the student file." },
+    ],
+  },
+  { num:"I11", name:"Agency & Consulting Pack", price:"A$1,000", color:"#C2410C", fill:"#FFEDD5",
+    desc:"For consultancies, design agencies, dev shops, and marketing firms. Built for the project-based service model.",
+    skills:[
+      { name:"Client Brief Capture", desc:"Discovery call becomes a structured client brief ready for the team." },
+      { name:"SOW Drafter", desc:"Project context becomes a Statement of Work with scope, deliverables, and milestones." },
+      { name:"Workshop Agenda Builder", desc:"Workshop purpose becomes a structured agenda with timing and exercises." },
+      { name:"Retainer Status Report", desc:"Retainer activity becomes a monthly status report for the client." },
+      { name:"Pitch Deck Outline", desc:"Opportunity becomes a structured pitch deck outline with hook and ask." },
+      { name:"Project Recap Email", desc:"Project completion becomes a recap email with results and next-step suggestions." },
+      { name:"Discovery Workshop Output", desc:"Workshop notes become a structured output document for the client." },
+      { name:"Capability Statement Generator", desc:"Service line becomes a tailored capability statement for a specific prospect." },
+    ],
+  },
+];
+
+const CUSTOM_EXAMPLES = {
+  num: "C", name: "Custom Skill Examples", price: "A$280 – A$750 each", color: "#BE185D", fill: "#FCE7F3",
+  desc: "Bespoke skills written to one client's workflow. These are examples of what custom work looks like (not a fixed catalog).",
+  skills: [
+    { name: "Founder Voice Writer", desc: "Captures the founder's writing style from 5-10 samples and produces internal or external content that sounds like them." },
+    { name: "Tender Response Drafter", desc: "Built from a library of past winning tenders, drafts each section in the client's proven voice and structure." },
+    { name: "Client-Specific Quote Calculator", desc: "Encodes the client's pricing rules (margins, discounts, line items) and produces a structured quote from a brief." },
+    { name: "Internal Jargon Translator", desc: "Converts industry or company-specific jargon into client-friendly language (and vice versa)." },
+    { name: "Custom CRM Update Generator", desc: "Conversation or email thread becomes a structured CRM update matching the client's exact field schema." },
+    { name: "Industry Compliance Checklist", desc: "Activity becomes a checklist tailored to the client's specific regulatory environment." },
+    { name: "Multi-Step Approval Router", desc: "Decides which document type needs which approver and drafts the approval request." },
+    { name: "Proprietary Process Formatter", desc: "Documents the client's unique methodology in their preferred format with their language." },
+    { name: "Cross-Team Handoff Documenter", desc: "Sales-to-onboarding or dev-to-support handoff becomes a structured handoff doc matching the client's playbook." },
+    { name: "Niche Regulatory Update Tracker", desc: "Industry regulator update becomes a summarised impact note for the client's specific business model." },
+    { name: "Custom Report Template Filler", desc: "Data input becomes a populated report in the client's bespoke template, every time." },
+    { name: "Tier-Aware Pricing Proposal", desc: "Client situation becomes a tiered pricing proposal matching the company's exact tier structure." },
+    { name: "Branded Internal Memo Writer", desc: "Written in the company's house style with their formatting, sign-off conventions, and tone." },
+    { name: "Founder's Cold Email Style", desc: "Replicates the founder's distinctive cold outreach style, complete with their hooks and CTAs." },
+    { name: "Customer-Specific Objection Handler", desc: "Trained on actual customer objections from CRM data, with the responses that have historically worked." },
+  ],
+};
+
+function buildPackCard(pack, totalSkillsLabel) {
+  const count = pack.skills.length;
+  const totalLabel = totalSkillsLabel || `${count} skill${count===1?"":"s"}`;
+  const rows = pack.skills.map((s, i) => `
+    <tr style="border-bottom:1px solid #F1F5F9;${i===pack.skills.length-1?'border-bottom:none;':''}">
+      <td style="padding:10px 14px 10px 44px;font-size:13px;color:#111827;font-weight:500;width:30%;">${s.name}</td>
+      <td style="padding:10px 14px 10px 8px;font-size:12.5px;color:#475569;line-height:1.55;">${s.desc}</td>
+    </tr>`).join("");
+
+  return `<div class="idea-card" id="pack-${pack.num}">
+    <div class="idea-header" onclick="togglePack('${pack.num}')">
+      <div class="idea-badge" style="background:${pack.color};">${pack.num}</div>
+      <div class="idea-body">
+        <div class="idea-title-row">
+          <span class="idea-title">${pack.name}</span>
+          <span class="chip" style="background:${pack.fill};color:${pack.color};">${totalLabel}</span>
+        </div>
+        <div style="font-size:12px;color:#64748B;margin-top:3px;line-height:1.5;">${pack.desc}</div>
+      </div>
+      <div class="idea-meta">
+        <div class="idea-price">${pack.price}</div>
+        <div class="idea-price-sub">per pack</div>
+      </div>
+      <div class="idea-chevron">▾</div>
+    </div>
+    <div class="idea-content" style="padding:0 0 14px 0;">
+      <table style="width:100%;border-collapse:collapse;margin-top:8px;">
+        <thead>
+          <tr style="background:#FAFAFA;border-bottom:1px solid #F1F5F9;">
+            <th style="padding:8px 14px 8px 44px;font-size:11px;font-weight:600;color:#94A3B8;text-align:left;letter-spacing:0.3px;text-transform:uppercase;">Skill</th>
+            <th style="padding:8px 14px 8px 8px;font-size:11px;font-weight:600;color:#94A3B8;text-align:left;letter-spacing:0.3px;text-transform:uppercase;">What it does</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+document.getElementById("skills-generic").innerHTML = buildPackCard(GENERIC_PACK);
+document.getElementById("skills-role").innerHTML = ROLE_PACKS.map(p => buildPackCard(p)).join("");
+document.getElementById("skills-industry").innerHTML = INDUSTRY_PACKS.map(p => buildPackCard(p)).join("");
+document.getElementById("skills-custom").innerHTML = buildPackCard(CUSTOM_EXAMPLES, `${CUSTOM_EXAMPLES.skills.length} examples`);
+
+// Stats
+const totalSkills = GENERIC_PACK.skills.length
+  + ROLE_PACKS.reduce((s,p) => s + p.skills.length, 0)
+  + INDUSTRY_PACKS.reduce((s,p) => s + p.skills.length, 0)
+  + CUSTOM_EXAMPLES.skills.length;
+document.getElementById("stats-total-skills").textContent = totalSkills;
+document.getElementById("stats-role-packs").textContent = ROLE_PACKS.length;
+document.getElementById("stats-industry-packs").textContent = INDUSTRY_PACKS.length;
+document.getElementById("stats-custom-examples").textContent = CUSTOM_EXAMPLES.skills.length;
+
+function togglePack(num) {
+  document.getElementById("pack-" + num).classList.toggle("open");
+}
+
+function switchTab(tab) {
+  ["overview","pre","during","after","enterprise","funnel","skills","ladder"].forEach(t => {
+    document.getElementById("panel-" + t).style.display = t === tab ? "block" : "none";
+    document.getElementById("tab-" + t).classList.toggle("active", t === tab);
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+</script>
+</body>
+</html>
